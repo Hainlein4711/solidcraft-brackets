@@ -1,0 +1,5 @@
+{
+  "entry": "u-saddle",
+  "params": { "profile": "round", "inner_width": 25.0 },
+  "expect": { "model": { "body_count": 1 } }
+}

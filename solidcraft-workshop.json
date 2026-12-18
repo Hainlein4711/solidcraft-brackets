@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "brackets",
+  "name": "Brackets",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.57.0",
+  "summary": "Parametric mounting brackets and clamps: gusseted & slotted L-brackets, round/rectangular U-saddle clamps, Z-offset brackets, and 35 mm DIN-rail clips.",
+  "description": "README.md",
+  "category": "brackets",
+  "tags": [
+    "brackets",
+    "l-bracket",
+    "u-saddle",
+    "pipe-clamp",
+    "z-bracket",
+    "din-rail",
+    "mounting",
+    "hardware",
+    "3d-printing"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "brackets-0.1.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/l-bracket-double.png",
+      "role": "image"
+    },
+    {
+      "path": "images/l-bracket-slotted.png",
+      "role": "image"
+    },
+    {
+      "path": "images/u-saddle-round.png",
+      "role": "image"
+    },
+    {
+      "path": "images/u-saddle-rect.png",
+      "role": "image"
+    },
+    {
+      "path": "images/z-offset.png",
+      "role": "image"
+    },
+    {
+      "path": "images/din-rail-clip.png",
+      "role": "image"
+    }
+  ]
+}

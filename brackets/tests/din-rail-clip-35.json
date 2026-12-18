@@ -1,0 +1,5 @@
+{
+  "entry": "din-rail",
+  "params": { "width": 22.0, "release_tab": true },
+  "expect": { "model": { "body_count": 1 } }
+}

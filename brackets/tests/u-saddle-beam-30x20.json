@@ -1,0 +1,5 @@
+{
+  "entry": "u-saddle",
+  "params": { "profile": "rect", "inner_width": 30.0, "inner_height": 20.0 },
+  "expect": { "model": { "body_count": 1 } }
+}

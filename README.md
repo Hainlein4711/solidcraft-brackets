@@ -1,0 +1,34 @@
+# Brackets for SolidCraft
+
+![Brackets overview](images/workshop-card.png)
+
+Parametric mounting brackets and clamps for [SolidCraft](https://solidcraft.io/): gusseted and slotted L-brackets, round pipe and rectangular beam U-saddle clamps, Z-offset step brackets, and 35 mm TH35 DIN-rail snap-on clips.
+
+## Install
+
+1. **SolidCraft Workshop:** Open Brackets on [SolidCraft Workshop](https://workshop.solidcraft.io) and click **Open in SolidCraft**.
+2. **Or Install from URL:** In SolidCraft choose **Preferences › Plugins › Install from URL…** and enter:
+   ```text
+   Hainlein4711/solidcraft-brackets
+   ```
+
+The plugin requests no folder access, no command groups, and no network permissions.
+
+## Tools
+
+| Tool | Description |
+|---|---|
+| `brackets.l-bracket` | Parametric L-bracket with `none`/`center`/`double` gussets, 1–3 holes per leg, optional adjustment slots, and countersinks. |
+| `brackets.u-saddle` | Round pipe or rectangular beam U-saddle clamp with mounting flanges and bolt holes. |
+| `brackets.z-offset` | Z-offset step bracket with optional corner stiffening ribs and 1–2 holes per flange. |
+| `brackets.din-rail` | 35 mm EN 60715 (TH35) DIN-rail snap-on mounting clip with spring latch and release tab. |
+
+## Build & Test
+
+```sh
+./build.sh
+```
+
+## Licence
+
+MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`).

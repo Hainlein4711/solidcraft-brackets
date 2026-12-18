@@ -1,0 +1,126 @@
+{
+  "id": "brackets",
+  "name": "Brackets",
+  "version": "0.1.0",
+  "min_host_version": "0.57.0",
+  "description": "Parametric mounting brackets and clamps: gusseted L-brackets, round/rectangular U-saddle clamps, Z-offset brackets, and 35 mm DIN-rail clips.",
+  "capabilities": ["commands@0.2"],
+  "runtime": {
+    "module": "brackets.wasm",
+    "commands": [
+      "inspect.measure",
+      "solid.box",
+      "solid.cylinder",
+      "solid.cone",
+      "sketch.create",
+      "sketch.line",
+      "sketch.finish",
+      "solid.extrude"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Brackets",
+        "entries": ["l-bracket", "u-saddle", "z-offset", "din-rail"]
+      }
+    ],
+    "entries": [
+      {
+        "name": "l-bracket",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Parametric L-Bracket",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "leg_a": { "type": "number", "title": "Leg A length (mm)", "default": 50.0, "minimum": 18.0, "maximum": 200.0 },
+            "leg_b": { "type": "number", "title": "Leg B length (mm)", "default": 50.0, "minimum": 18.0, "maximum": 200.0 },
+            "width": { "type": "number", "title": "Bracket width (mm)", "default": 25.0, "minimum": 12.0, "maximum": 150.0 },
+            "thickness": { "type": "number", "title": "Wall thickness (mm)", "default": 5.0, "minimum": 2.0, "maximum": 15.0 },
+            "gussets": {
+              "type": "string",
+              "title": "Reinforcement gussets",
+              "default": "double",
+              "oneOf": [
+                { "const": "double", "title": "Double (both sides)" },
+                { "const": "center", "title": "Center rib" },
+                { "const": "none", "title": "None" }
+              ]
+            },
+            "gusset_thickness": { "type": "number", "title": "Gusset thickness (mm)", "default": 4.0, "minimum": 2.0, "maximum": 12.0 },
+            "gusset_size": { "type": "number", "title": "Gusset size (mm, 0 = auto)", "default": 0.0, "minimum": 0.0, "maximum": 150.0 },
+            "hole_diameter": { "type": "number", "title": "Hole diameter (mm)", "default": 5.5, "minimum": 2.0, "maximum": 16.0 },
+            "holes_per_leg": { "type": "integer", "title": "Holes per leg", "default": 1, "minimum": 1, "maximum": 3 },
+            "slotted": { "type": "boolean", "title": "Slotted adjustment holes", "default": false },
+            "countersink": { "type": "boolean", "title": "Countersink holes", "default": true }
+          }
+        }
+      },
+      {
+        "name": "u-saddle",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "U-Saddle Pipe / Beam Clamp",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "profile": {
+              "type": "string",
+              "title": "Clamp profile",
+              "default": "round",
+              "oneOf": [
+                { "const": "round", "title": "Round pipe" },
+                { "const": "rect", "title": "Rectangular beam" }
+              ]
+            },
+            "inner_width": { "type": "number", "title": "Pipe diameter / beam width (mm)", "default": 25.0, "minimum": 8.0, "maximum": 150.0 },
+            "inner_height": { "type": "number", "title": "Beam height (mm, rect only)", "default": 25.0, "minimum": 8.0, "maximum": 150.0 },
+            "strap_width": { "type": "number", "title": "Strap width (mm)", "default": 20.0, "minimum": 8.0, "maximum": 80.0 },
+            "thickness": { "type": "number", "title": "Wall thickness (mm)", "default": 4.0, "minimum": 2.0, "maximum": 12.0 },
+            "flange_length": { "type": "number", "title": "Mounting flange length (mm)", "default": 18.0, "minimum": 10.0, "maximum": 60.0 },
+            "hole_diameter": { "type": "number", "title": "Bolt hole diameter (mm)", "default": 5.5, "minimum": 2.5, "maximum": 14.0 }
+          }
+        }
+      },
+      {
+        "name": "z-offset",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Z-Offset Step Bracket",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "lower_flange": { "type": "number", "title": "Lower flange length (mm)", "default": 30.0, "minimum": 14.0, "maximum": 150.0 },
+            "upper_flange": { "type": "number", "title": "Upper flange length (mm)", "default": 30.0, "minimum": 14.0, "maximum": 150.0 },
+            "step_height": { "type": "number", "title": "Step height (mm)", "default": 20.0, "minimum": 8.0, "maximum": 150.0 },
+            "width": { "type": "number", "title": "Bracket width (mm)", "default": 25.0, "minimum": 10.0, "maximum": 150.0 },
+            "thickness": { "type": "number", "title": "Thickness (mm)", "default": 4.5, "minimum": 2.0, "maximum": 15.0 },
+            "hole_diameter": { "type": "number", "title": "Hole diameter (mm)", "default": 5.5, "minimum": 2.0, "maximum": 14.0 },
+            "holes_per_flange": { "type": "integer", "title": "Holes per flange", "default": 1, "minimum": 1, "maximum": 2 },
+            "ribs": { "type": "boolean", "title": "Corner stiffening ribs", "default": true }
+          }
+        }
+      },
+      {
+        "name": "din-rail",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "35 mm DIN-Rail Clip (TH35)",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "width": { "type": "number", "title": "Clip width (mm)", "default": 22.0, "minimum": 8.0, "maximum": 80.0 },
+            "plate_length": { "type": "number", "title": "Mounting plate length (mm)", "default": 54.0, "minimum": 44.0, "maximum": 140.0 },
+            "plate_thickness": { "type": "number", "title": "Plate thickness (mm)", "default": 4.0, "minimum": 2.5, "maximum": 10.0 },
+            "clearance": { "type": "number", "title": "DIN rail fit clearance (mm)", "default": 0.25, "minimum": 0.0, "maximum": 0.8 },
+            "hole_diameter": { "type": "number", "title": "Mounting hole diameter (mm, 0 = none)", "default": 4.2, "minimum": 0.0, "maximum": 10.0 },
+            "hole_spacing": { "type": "number", "title": "Hole spacing (mm)", "default": 30.0, "minimum": 12.0, "maximum": 120.0 },
+            "release_tab": { "type": "boolean", "title": "Spring release tab", "default": true }
+          }
+        }
+      }
+    ]
+  },
+  "updates": {
+    "github": "Hainlein4711/solidcraft-brackets"
+  }
+}

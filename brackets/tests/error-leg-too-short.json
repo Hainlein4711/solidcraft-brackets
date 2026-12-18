@@ -1,0 +1,5 @@
+{
+  "entry": "l-bracket",
+  "params": { "leg_a": 10.0 },
+  "expect": { "error": "invalid_input" }
+}

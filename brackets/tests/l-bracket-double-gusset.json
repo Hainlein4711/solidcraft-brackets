@@ -1,0 +1,5 @@
+{
+  "entry": "l-bracket",
+  "params": { "leg_a": 50.0, "leg_b": 50.0, "gussets": "double" },
+  "expect": { "model": { "body_count": 1 } }
+}
