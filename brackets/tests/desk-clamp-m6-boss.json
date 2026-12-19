@@ -1,0 +1,9 @@
+{
+  "entry": "desk-clamp",
+  "params": { "max_opening": 25.0, "min_thickness": 12.0, "jaw_depth": 35.0, "width": 25.0, "thickness": 5.0, "bolt": "m6", "clearance": 0.25, "mount": "boss", "mount_size": 15.0, "mount_hole": 5.0 },
+  "expect": {
+    "reply": { "result": { "bolt": "M6", "bolt_length": 30.0, "nut_pocket": { "across_flats": 10.5, "height": 5.7 } } },
+    "model": { "body_count": 1, "total": { "volume_mm3": 29504.81 } },
+    "tolerance": 1e-4
+  }
+}

@@ -3,10 +3,10 @@
   "id": "brackets",
   "name": "Brackets",
   "kind": "plugin",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "licence": "Apache-2.0",
   "min_app_version": "0.57.0",
-  "summary": "Parametric mounting brackets & clamps: L-brackets, 3-axis corner braces, T/L joining plates, shelf brackets, U-saddles, Z-offset & DIN-rail clips.",
+  "summary": "Parametric brackets & clamps: L-brackets, corner braces, T/L plates, shelf brackets, U-saddles, Z-offset & DIN-rail clips, desk-edge C-clamps.",
   "description": "README.md",
   "category": "brackets",
   "tags": [
@@ -16,6 +16,7 @@
     "pipe-clamp",
     "z-bracket",
     "din-rail",
+    "desk-clamp",
     "mounting",
     "hardware",
     "3d-printing"
@@ -23,7 +24,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "brackets-0.2.0.zip",
+      "asset": "brackets-0.3.0.zip",
       "role": "package"
     },
     {
@@ -64,6 +65,10 @@
     },
     {
       "path": "images/shelf-bracket.png",
+      "role": "image"
+    },
+    {
+      "path": "images/desk-clamp.png",
       "role": "image"
     }
   ]

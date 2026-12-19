@@ -1,0 +1,5 @@
+{
+  "entry": "din-rail",
+  "params": { "plate_length": 44.0, "hole_spacing": 40.0 },
+  "expect": { "error": "invalid_input", "message": "too wide for plate length" }
+}

@@ -1,0 +1,5 @@
+{
+  "entry": "z-offset",
+  "params": { "step_height": 8.0, "thickness": 4.0 },
+  "expect": { "error": "invalid_input", "message": "greater than twice the thickness" }
+}

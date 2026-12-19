@@ -1,0 +1,9 @@
+{
+  "entry": "desk-clamp",
+  "params": { "max_opening": 40.0, "min_thickness": 15.0, "jaw_depth": 40.0, "width": 30.0, "thickness": 6.0, "bolt": "m8", "mount": "plate", "mount_size": 30.0, "mount_hole": 5.0, "countersink": true },
+  "expect": {
+    "reply": { "result": { "bolt": "M8", "bolt_length": 45.0, "nut_pocket": { "across_flats": 13.6, "height": 7.4 } } },
+    "model": { "body_count": 1, "total": { "volume_mm3": 44408.31 } },
+    "tolerance": 1e-4
+  }
+}

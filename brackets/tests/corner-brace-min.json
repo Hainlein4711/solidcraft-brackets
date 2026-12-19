@@ -1,0 +1,5 @@
+{
+  "entry": "corner-brace",
+  "params": { "size": 25.0, "thickness": 2.0, "hole_diameter": 2.0, "ribs": true, "countersink": true },
+  "expect": { "model": { "body_count": 1 } }
+}

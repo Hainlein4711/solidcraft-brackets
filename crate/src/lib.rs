@@ -2,6 +2,7 @@
 
 mod common;
 mod corner_brace;
+mod desk_clamp;
 mod din_rail;
 mod l_bracket;
 mod shelf_bracket;
@@ -20,6 +21,7 @@ mod component {
 
     use crate::common::{self, PlanError, Step};
     use crate::corner_brace;
+    use crate::desk_clamp;
     use crate::din_rail;
     use crate::l_bracket;
     use crate::shelf_bracket;
@@ -41,6 +43,7 @@ mod component {
                 "corner-brace" => run_corner(&params),
                 "t-plate" => run_t_plate(&params),
                 "shelf-bracket" => run_shelf(&params),
+                "desk-clamp" => run_desk_clamp(&params),
                 other => Err(invalid("entry", format!("unknown entry: {other}"))),
             }
         }
@@ -120,6 +123,13 @@ mod component {
         let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
         let body = run_steps(&shelf_bracket::steps(&r, origin), shelf_bracket::BODY)?;
         Ok(shelf_bracket::reply(&r, &body).to_string())
+    }
+
+    fn run_desk_clamp(params: &Value) -> Result<String, PluginError> {
+        let r = desk_clamp::request(params).map_err(from_plan)?;
+        let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let body = run_steps(&desk_clamp::steps(&r, origin), desk_clamp::BODY)?;
+        Ok(desk_clamp::reply(&r, &body).to_string())
     }
 
     fn created(reply: &str, fallback: &str) -> String {

@@ -1,0 +1,5 @@
+{
+  "entry": "z-offset",
+  "params": { "lower_flange": 14.0, "upper_flange": 150.0, "step_height": 150.0, "width": 40.0, "holes_per_flange": 2, "ribs": false },
+  "expect": { "model": { "body_count": 1 } }
+}

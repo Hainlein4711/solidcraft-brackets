@@ -1,0 +1,5 @@
+{
+  "entry": "u-saddle",
+  "params": { "strap_width": 16.0, "hole_diameter": 14.0 },
+  "expect": { "error": "invalid_input", "message": "too large for strap width" }
+}

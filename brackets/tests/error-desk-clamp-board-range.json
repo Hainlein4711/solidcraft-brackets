@@ -1,0 +1,5 @@
+{
+  "entry": "desk-clamp",
+  "params": { "max_opening": 30.0, "min_thickness": 40.0 },
+  "expect": { "error": "invalid_input", "message": "must be less than max_opening" }
+}

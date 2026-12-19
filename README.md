@@ -2,7 +2,7 @@
 
 ![Brackets overview](images/workshop-card.png)
 
-Parametric mounting brackets and clamps for [SolidCraft](https://solidcraft.io/): gusseted and slotted L-brackets, round pipe and rectangular beam U-saddle clamps, Z-offset step brackets, and 35 mm TH35 DIN-rail snap-on clips.
+Parametric mounting brackets and clamps for [SolidCraft](https://solidcraft.io/): gusseted and slotted L-brackets, 3-axis inside corner braces, T/L/straight joining plates, heavy-duty shelf brackets, round pipe and rectangular beam U-saddle clamps, Z-offset step brackets, 35 mm TH35 DIN-rail snap-on clips, and desk-edge C-clamps with a captive nut.
 
 ## Install
 
@@ -25,12 +25,33 @@ The plugin requests no folder access, no command groups, and no network permissi
 | `brackets.u-saddle` | Round pipe or rectangular beam U-saddle clamp with mounting flanges and bolt holes. |
 | `brackets.z-offset` | Z-offset step bracket with optional corner stiffening ribs and 1–2 holes per flange. |
 | `brackets.din-rail` | 35 mm EN 60715 (TH35) DIN-rail snap-on mounting clip with spring latch and release tab. |
+| `brackets.desk-clamp` | Printable C-clamp for a desk or shelf edge: M6/M8 clamping bolt through a captive hex-nut pocket in the bottom jaw, and a screw plate or round boss on the top jaw. |
 
-### Preview (`v0.2.0`)
+### Desk clamp
 
-| Corner brace | T-plate | Shelf bracket |
-|---|---|---|
-| ![Corner brace](images/corner-brace.png) | ![T-plate](images/t-plate.png) | ![Shelf bracket](images/shelf-bracket.png) |
+The clamp is modelled lying on its side, as it prints: X runs from the spine onto the board, Y is up in use, Z is the clamp width. The nut slides into its pocket from the side, so the pocket needs no supports.
+
+| Field | Default | Range | What it does |
+|---|---|---|---|
+| `max_opening` | 40 mm | 10–100 | Thickest board it takes: the gap between the jaws. |
+| `min_thickness` | 15 mm | 3–95 | Thinnest board it must still grip; less than `max_opening`. Sets the recommended bolt length. |
+| `jaw_depth` | 40 mm | 20–120 | How far the jaws reach onto the board. The bolt sits halfway along. |
+| `width` | 30 mm | 15–100 | Clamp width. |
+| `thickness` | 6 mm | 3–15 | Spine and top jaw thickness, and the wall above and below the nut. |
+| `bolt` | `m8` | `m6`, `m8` | Clamping bolt: M6 nut 10 mm across flats, 5.2 mm high, 6.6 mm hole; M8 nut 13 mm, 6.8 mm, 9.0 mm hole. |
+| `clearance` | 0.3 mm | 0–1 | Added on each side of the nut pocket and to the bolt hole. |
+| `mount` | `plate` | `plate`, `boss`, `none` | On the top jaw: a plate reaching back past the spine with two holes countersunk from below, or a round boss as wide as the clamp with a blind hole. |
+| `mount_size` | 30 mm | 5–80 | Plate length behind the spine, or boss height. |
+| `mount_hole` | 5 mm | 2–12 | Plate or boss hole diameter. |
+| `countersink` | on | | Countersink the plate holes. |
+
+The width must fit the nut pocket (at least 19.8 mm for M8 and 16.3 mm for M6 at 0.3 mm clearance), and the jaw depth must clear it by 3 mm on each side. The reply names the bolt and the stock bolt length that reaches from the board at `max_opening` down to `min_thickness`; put a pad on the bolt tip so it does not mark the board.
+
+### Preview (`v0.3.0`)
+
+| Corner brace | T-plate | Shelf bracket | Desk clamp |
+|---|---|---|---|
+| ![Corner brace](images/corner-brace.png) | ![T-plate](images/t-plate.png) | ![Shelf bracket](images/shelf-bracket.png) | ![Desk clamp](images/desk-clamp.png) |
 
 ## Feedback
 
