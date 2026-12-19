@@ -3,10 +3,10 @@
   "id": "brackets",
   "name": "Brackets",
   "kind": "plugin",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "licence": "Apache-2.0",
   "min_app_version": "0.57.0",
-  "summary": "Parametric mounting brackets and clamps: gusseted & slotted L-brackets, round/rectangular U-saddle clamps, Z-offset brackets, and 35 mm DIN-rail clips.",
+  "summary": "Parametric mounting brackets & clamps: L-brackets, 3-axis corner braces, T/L joining plates, shelf brackets, U-saddles, Z-offset & DIN-rail clips.",
   "description": "README.md",
   "category": "brackets",
   "tags": [
@@ -23,7 +23,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "brackets-0.1.0.zip",
+      "asset": "brackets-0.2.0.zip",
       "role": "package"
     },
     {

@@ -1,0 +1,5 @@
+{
+  "entry": "shelf-bracket",
+  "params": { "depth": 140.0, "height": 120.0, "width": 25.0, "countersink": true },
+  "expect": { "model": { "body_count": 1 } }
+}

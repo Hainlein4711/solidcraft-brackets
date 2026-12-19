@@ -19,9 +19,16 @@ The plugin requests no folder access, no command groups, and no network permissi
 | Tool | Description |
 |---|---|
 | `brackets.l-bracket` | Parametric L-bracket with `none`/`center`/`double` gussets, 1–3 holes per leg, optional adjustment slots, and countersinks. |
+| `brackets.corner-brace` | 3-axis inside corner brace with optional 45° stiffening rib and countersunk mounting holes. |
+| `brackets.t-plate` | Flat T-plate, L-plate, or straight mending plate with 1–3 holes per arm, optional slots, and countersinks. |
+| `brackets.shelf-bracket` | Heavy-duty shelf/wall support bracket with diagonal brace strut and countersunk mounting holes. |
 | `brackets.u-saddle` | Round pipe or rectangular beam U-saddle clamp with mounting flanges and bolt holes. |
 | `brackets.z-offset` | Z-offset step bracket with optional corner stiffening ribs and 1–2 holes per flange. |
 | `brackets.din-rail` | 35 mm EN 60715 (TH35) DIN-rail snap-on mounting clip with spring latch and release tab. |
+
+## Feedback
+
+Found a bug or missing a bracket style? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/brackets) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-brackets/issues).
 
 ## Build & Test
 

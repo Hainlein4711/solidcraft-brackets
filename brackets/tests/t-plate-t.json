@@ -1,0 +1,5 @@
+{
+  "entry": "t-plate",
+  "params": { "shape": "t-plate", "arm_length": 60.0, "arm_width": 20.0, "holes_per_arm": 2 },
+  "expect": { "model": { "body_count": 1 } }
+}

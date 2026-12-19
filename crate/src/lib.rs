@@ -1,8 +1,11 @@
 #![cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
 
 mod common;
+mod corner_brace;
 mod din_rail;
 mod l_bracket;
+mod shelf_bracket;
+mod t_plate;
 mod u_saddle;
 mod z_offset;
 
@@ -16,8 +19,11 @@ mod component {
     use serde_json::{Value, json};
 
     use crate::common::{self, PlanError, Step};
+    use crate::corner_brace;
     use crate::din_rail;
     use crate::l_bracket;
+    use crate::shelf_bracket;
+    use crate::t_plate;
     use crate::u_saddle;
     use crate::z_offset;
 
@@ -32,6 +38,9 @@ mod component {
                 "u-saddle" => run_u(&params),
                 "z-offset" => run_z(&params),
                 "din-rail" => run_din(&params),
+                "corner-brace" => run_corner(&params),
+                "t-plate" => run_t_plate(&params),
+                "shelf-bracket" => run_shelf(&params),
                 other => Err(invalid("entry", format!("unknown entry: {other}"))),
             }
         }
@@ -90,6 +99,27 @@ mod component {
         let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
         let body = run_steps(&din_rail::steps(&r, origin), din_rail::BODY)?;
         Ok(din_rail::reply(&r, &body).to_string())
+    }
+
+    fn run_corner(params: &Value) -> Result<String, PluginError> {
+        let r = corner_brace::request(params).map_err(from_plan)?;
+        let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let body = run_steps(&corner_brace::steps(&r, origin), corner_brace::BODY)?;
+        Ok(corner_brace::reply(&r, &body).to_string())
+    }
+
+    fn run_t_plate(params: &Value) -> Result<String, PluginError> {
+        let r = t_plate::request(params).map_err(from_plan)?;
+        let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let body = run_steps(&t_plate::steps(&r, origin), t_plate::BODY)?;
+        Ok(t_plate::reply(&r, &body).to_string())
+    }
+
+    fn run_shelf(params: &Value) -> Result<String, PluginError> {
+        let r = shelf_bracket::request(params).map_err(from_plan)?;
+        let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let body = run_steps(&shelf_bracket::steps(&r, origin), shelf_bracket::BODY)?;
+        Ok(shelf_bracket::reply(&r, &body).to_string())
     }
 
     fn created(reply: &str, fallback: &str) -> String {
