@@ -53,6 +53,18 @@
     {
       "path": "images/din-rail-clip.png",
       "role": "image"
+    },
+    {
+      "path": "images/corner-brace.png",
+      "role": "image"
+    },
+    {
+      "path": "images/t-plate.png",
+      "role": "image"
+    },
+    {
+      "path": "images/shelf-bracket.png",
+      "role": "image"
     }
   ]
 }

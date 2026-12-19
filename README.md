@@ -26,6 +26,12 @@ The plugin requests no folder access, no command groups, and no network permissi
 | `brackets.z-offset` | Z-offset step bracket with optional corner stiffening ribs and 1–2 holes per flange. |
 | `brackets.din-rail` | 35 mm EN 60715 (TH35) DIN-rail snap-on mounting clip with spring latch and release tab. |
 
+### Preview (`v0.2.0`)
+
+| Corner brace | T-plate | Shelf bracket |
+|---|---|---|
+| ![Corner brace](images/corner-brace.png) | ![T-plate](images/t-plate.png) | ![Shelf bracket](images/shelf-bracket.png) |
+
 ## Feedback
 
 Found a bug or missing a bracket style? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/brackets) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-brackets/issues).
