@@ -3,7 +3,7 @@
   "id": "brackets",
   "name": "Brackets",
   "kind": "plugin",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Print your own brackets in your sizes: L-brackets with gussets, corner braces, T/L plates, shelf brackets, pipe saddles, Z-offsets, DIN-rail clips, desk clamps.",
@@ -24,7 +24,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "brackets-0.3.2.zip",
+      "asset": "brackets-0.3.3.zip",
       "role": "package"
     },
     {

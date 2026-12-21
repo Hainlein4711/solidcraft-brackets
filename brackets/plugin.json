@@ -1,7 +1,7 @@
 {
   "id": "brackets",
   "name": "Brackets",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "min_host_version": "0.68.0",
   "description": "Parametric mounting brackets and clamps: gusseted L-brackets, 3-axis corner braces, T/L joining plates, shelf brackets, U-saddle clamps, Z-offset brackets, 35 mm DIN-rail clips, and desk-edge C-clamps with a captive nut.",
   "capabilities": [
@@ -86,18 +86,22 @@
               "oneOf": [
                 {
                   "const": "double",
-                  "title": "Double (both sides)"
+                  "title": "Double (both sides)",
+                  "x-solidcraft-image": "choices/gusset-double.png"
                 },
                 {
                   "const": "center",
-                  "title": "Center rib"
+                  "title": "Center rib",
+                  "x-solidcraft-image": "choices/gusset-center.png"
                 },
                 {
                   "const": "none",
-                  "title": "None"
+                  "title": "None",
+                  "x-solidcraft-image": "choices/gusset-none.png"
                 }
               ],
-              "x-solidcraft-section": "Gussets"
+              "x-solidcraft-section": "Gussets",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-brackets#readme"
             },
             "gusset_thickness": {
               "type": "number",
@@ -136,7 +140,8 @@
               "minimum": 2.0,
               "maximum": 16.0,
               "x-solidcraft-section": "Mounting holes",
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-brackets#readme"
             },
             "holes_per_leg": {
               "type": "integer",
@@ -176,14 +181,17 @@
               "oneOf": [
                 {
                   "const": "round",
-                  "title": "Round pipe"
+                  "title": "Round pipe",
+                  "x-solidcraft-image": "choices/saddle-round.png"
                 },
                 {
                   "const": "rect",
-                  "title": "Rectangular beam"
+                  "title": "Rectangular beam",
+                  "x-solidcraft-image": "choices/saddle-rect.png"
                 }
               ],
-              "x-solidcraft-section": "Profile & size"
+              "x-solidcraft-section": "Profile & size",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-brackets#readme"
             },
             "inner_width": {
               "type": "number",
@@ -236,7 +244,8 @@
               "default": 5.5,
               "minimum": 2.5,
               "maximum": 14.0,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-brackets#readme"
             }
           },
           "x-solidcraft-submit-label": "Create U-Saddle",
@@ -300,7 +309,8 @@
               "minimum": 2.0,
               "maximum": 14.0,
               "x-solidcraft-section": "Mounting & ribs",
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-brackets#readme"
             },
             "holes_per_flange": {
               "type": "integer",
@@ -368,7 +378,8 @@
               "minimum": 0.0,
               "maximum": 10.0,
               "x-solidcraft-section": "Mounting holes & latch",
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-brackets#readme"
             },
             "hole_spacing": {
               "type": "number",
@@ -421,7 +432,8 @@
               "minimum": 2.0,
               "maximum": 12.0,
               "x-solidcraft-section": "Mounting & ribs",
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-brackets#readme"
             },
             "countersink": {
               "type": "boolean",
@@ -454,18 +466,22 @@
               "oneOf": [
                 {
                   "const": "t-plate",
-                  "title": "T-Plate"
+                  "title": "T-Plate",
+                  "x-solidcraft-image": "choices/plate-t.png"
                 },
                 {
                   "const": "l-plate",
-                  "title": "L-Plate"
+                  "title": "L-Plate",
+                  "x-solidcraft-image": "choices/plate-l.png"
                 },
                 {
                   "const": "straight",
-                  "title": "Straight mending plate"
+                  "title": "Straight mending plate",
+                  "x-solidcraft-image": "choices/plate-straight.png"
                 }
               ],
-              "x-solidcraft-section": "Plate geometry"
+              "x-solidcraft-section": "Plate geometry",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-brackets#readme"
             },
             "arm_length": {
               "type": "number",
@@ -498,7 +514,8 @@
               "minimum": 2.0,
               "maximum": 14.0,
               "x-solidcraft-section": "Mounting holes",
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-brackets#readme"
             },
             "holes_per_arm": {
               "type": "integer",
@@ -579,7 +596,8 @@
               "minimum": 3.0,
               "maximum": 10.0,
               "x-solidcraft-section": "Mounting holes",
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-brackets#readme"
             },
             "countersink": {
               "type": "boolean",
