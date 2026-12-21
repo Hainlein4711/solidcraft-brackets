@@ -1,10 +1,12 @@
 {
   "id": "brackets",
   "name": "Brackets",
-  "version": "0.3.1",
-  "min_host_version": "0.57.0",
+  "version": "0.3.2",
+  "min_host_version": "0.68.0",
   "description": "Parametric mounting brackets and clamps: gusseted L-brackets, 3-axis corner braces, T/L joining plates, shelf brackets, U-saddle clamps, Z-offset brackets, 35 mm DIN-rail clips, and desk-edge C-clamps with a captive nut.",
-  "capabilities": ["commands@0.2"],
+  "capabilities": [
+    "commands@0.2"
+  ],
   "runtime": {
     "module": "brackets.wasm",
     "commands": [
@@ -15,12 +17,23 @@
       "sketch.create",
       "sketch.line",
       "sketch.finish",
-      "solid.extrude"
+      "solid.extrude",
+      "view.fit"
     ],
     "ribbon_groups": [
       {
         "label": "Brackets",
-        "entries": ["l-bracket", "corner-brace", "t-plate", "shelf-bracket", "u-saddle", "z-offset", "din-rail", "desk-clamp"]
+        "entries": [
+          "l-bracket",
+          "corner-brace",
+          "t-plate",
+          "shelf-bracket",
+          "u-saddle",
+          "z-offset",
+          "din-rail",
+          "desk-clamp"
+        ],
+        "icon": "icons/brackets.svg"
       }
     ],
     "entries": [
@@ -32,27 +45,120 @@
           "title": "Parametric L-Bracket",
           "x-solidcraft-field-order": "declared",
           "properties": {
-            "leg_a": { "type": "number", "title": "Leg A length (mm)", "default": 50.0, "minimum": 18.0, "maximum": 200.0 },
-            "leg_b": { "type": "number", "title": "Leg B length (mm)", "default": 50.0, "minimum": 18.0, "maximum": 200.0 },
-            "width": { "type": "number", "title": "Bracket width (mm)", "default": 25.0, "minimum": 12.0, "maximum": 150.0 },
-            "thickness": { "type": "number", "title": "Wall thickness (mm)", "default": 5.0, "minimum": 2.0, "maximum": 15.0 },
+            "leg_a": {
+              "type": "number",
+              "title": "Leg A length",
+              "default": 50.0,
+              "minimum": 18.0,
+              "maximum": 200.0,
+              "x-solidcraft-section": "Dimensions",
+              "unit": "mm"
+            },
+            "leg_b": {
+              "type": "number",
+              "title": "Leg B length",
+              "default": 50.0,
+              "minimum": 18.0,
+              "maximum": 200.0,
+              "unit": "mm"
+            },
+            "width": {
+              "type": "number",
+              "title": "Bracket width",
+              "default": 25.0,
+              "minimum": 12.0,
+              "maximum": 150.0,
+              "x-solidcraft-section": "Dimensions",
+              "unit": "mm"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 5.0,
+              "minimum": 2.0,
+              "maximum": 15.0,
+              "unit": "mm"
+            },
             "gussets": {
               "type": "string",
               "title": "Reinforcement gussets",
               "default": "double",
               "oneOf": [
-                { "const": "double", "title": "Double (both sides)" },
-                { "const": "center", "title": "Center rib" },
-                { "const": "none", "title": "None" }
-              ]
+                {
+                  "const": "double",
+                  "title": "Double (both sides)"
+                },
+                {
+                  "const": "center",
+                  "title": "Center rib"
+                },
+                {
+                  "const": "none",
+                  "title": "None"
+                }
+              ],
+              "x-solidcraft-section": "Gussets"
             },
-            "gusset_thickness": { "type": "number", "title": "Gusset thickness (mm)", "default": 4.0, "minimum": 2.0, "maximum": 12.0 },
-            "gusset_size": { "type": "number", "title": "Gusset size (mm, 0 = auto)", "default": 0.0, "minimum": 0.0, "maximum": 150.0 },
-            "hole_diameter": { "type": "number", "title": "Hole diameter (mm)", "default": 5.5, "minimum": 2.0, "maximum": 16.0 },
-            "holes_per_leg": { "type": "integer", "title": "Holes per leg", "default": 1, "minimum": 1, "maximum": 3 },
-            "slotted": { "type": "boolean", "title": "Slotted adjustment holes", "default": false },
-            "countersink": { "type": "boolean", "title": "Countersink holes", "default": true }
-          }
+            "gusset_thickness": {
+              "type": "number",
+              "title": "Gusset thickness",
+              "default": 4.0,
+              "minimum": 2.0,
+              "maximum": 12.0,
+              "x-solidcraft-visible-when": {
+                "field": "gussets",
+                "in": [
+                  "double",
+                  "center"
+                ]
+              },
+              "unit": "mm"
+            },
+            "gusset_size": {
+              "type": "number",
+              "title": "Gusset size (0 = auto)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 150.0,
+              "x-solidcraft-visible-when": {
+                "field": "gussets",
+                "in": [
+                  "double",
+                  "center"
+                ]
+              },
+              "unit": "mm"
+            },
+            "hole_diameter": {
+              "type": "number",
+              "title": "Hole diameter",
+              "default": 5.5,
+              "minimum": 2.0,
+              "maximum": 16.0,
+              "x-solidcraft-section": "Mounting holes",
+              "unit": "mm"
+            },
+            "holes_per_leg": {
+              "type": "integer",
+              "title": "Holes per leg",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 3
+            },
+            "slotted": {
+              "type": "boolean",
+              "title": "Slotted adjustment holes",
+              "default": false
+            },
+            "countersink": {
+              "type": "boolean",
+              "title": "Countersink holes",
+              "default": true
+            }
+          },
+          "x-solidcraft-submit-label": "Create L-Bracket",
+          "x-solidcraft-icon": "icons/l-bracket.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -68,17 +174,74 @@
               "title": "Clamp profile",
               "default": "round",
               "oneOf": [
-                { "const": "round", "title": "Round pipe" },
-                { "const": "rect", "title": "Rectangular beam" }
-              ]
+                {
+                  "const": "round",
+                  "title": "Round pipe"
+                },
+                {
+                  "const": "rect",
+                  "title": "Rectangular beam"
+                }
+              ],
+              "x-solidcraft-section": "Profile & size"
             },
-            "inner_width": { "type": "number", "title": "Pipe diameter / beam width (mm)", "default": 25.0, "minimum": 8.0, "maximum": 150.0 },
-            "inner_height": { "type": "number", "title": "Beam height (mm, rect only)", "default": 25.0, "minimum": 8.0, "maximum": 150.0 },
-            "strap_width": { "type": "number", "title": "Strap width (mm)", "default": 20.0, "minimum": 8.0, "maximum": 80.0 },
-            "thickness": { "type": "number", "title": "Wall thickness (mm)", "default": 4.0, "minimum": 2.0, "maximum": 12.0 },
-            "flange_length": { "type": "number", "title": "Mounting flange length (mm)", "default": 18.0, "minimum": 10.0, "maximum": 60.0 },
-            "hole_diameter": { "type": "number", "title": "Bolt hole diameter (mm)", "default": 5.5, "minimum": 2.5, "maximum": 14.0 }
-          }
+            "inner_width": {
+              "type": "number",
+              "title": "Pipe diameter / beam width",
+              "default": 25.0,
+              "minimum": 8.0,
+              "maximum": 150.0,
+              "unit": "mm"
+            },
+            "inner_height": {
+              "type": "number",
+              "title": "Beam height (rect only)",
+              "default": 25.0,
+              "minimum": 8.0,
+              "maximum": 150.0,
+              "x-solidcraft-visible-when": {
+                "field": "profile",
+                "eq": "rect"
+              },
+              "unit": "mm"
+            },
+            "strap_width": {
+              "type": "number",
+              "title": "Strap width",
+              "default": 20.0,
+              "minimum": 8.0,
+              "maximum": 80.0,
+              "x-solidcraft-section": "Mounting flanges",
+              "unit": "mm"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 4.0,
+              "minimum": 2.0,
+              "maximum": 12.0,
+              "unit": "mm"
+            },
+            "flange_length": {
+              "type": "number",
+              "title": "Mounting flange length",
+              "default": 18.0,
+              "minimum": 10.0,
+              "maximum": 60.0,
+              "unit": "mm"
+            },
+            "hole_diameter": {
+              "type": "number",
+              "title": "Bolt hole diameter",
+              "default": 5.5,
+              "minimum": 2.5,
+              "maximum": 14.0,
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create U-Saddle",
+          "x-solidcraft-icon": "icons/u-saddle.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -89,15 +252,72 @@
           "title": "Z-Offset Step Bracket",
           "x-solidcraft-field-order": "declared",
           "properties": {
-            "lower_flange": { "type": "number", "title": "Lower flange length (mm)", "default": 30.0, "minimum": 14.0, "maximum": 150.0 },
-            "upper_flange": { "type": "number", "title": "Upper flange length (mm)", "default": 30.0, "minimum": 14.0, "maximum": 150.0 },
-            "step_height": { "type": "number", "title": "Step height (mm)", "default": 20.0, "minimum": 8.0, "maximum": 150.0 },
-            "width": { "type": "number", "title": "Bracket width (mm)", "default": 25.0, "minimum": 10.0, "maximum": 150.0 },
-            "thickness": { "type": "number", "title": "Thickness (mm)", "default": 4.5, "minimum": 2.0, "maximum": 15.0 },
-            "hole_diameter": { "type": "number", "title": "Hole diameter (mm)", "default": 5.5, "minimum": 2.0, "maximum": 14.0 },
-            "holes_per_flange": { "type": "integer", "title": "Holes per flange", "default": 1, "minimum": 1, "maximum": 2 },
-            "ribs": { "type": "boolean", "title": "Corner stiffening ribs", "default": true }
-          }
+            "lower_flange": {
+              "type": "number",
+              "title": "Lower flange length",
+              "default": 30.0,
+              "minimum": 14.0,
+              "maximum": 150.0,
+              "x-solidcraft-section": "Dimensions",
+              "unit": "mm"
+            },
+            "upper_flange": {
+              "type": "number",
+              "title": "Upper flange length",
+              "default": 30.0,
+              "minimum": 14.0,
+              "maximum": 150.0,
+              "unit": "mm"
+            },
+            "step_height": {
+              "type": "number",
+              "title": "Step height",
+              "default": 20.0,
+              "minimum": 8.0,
+              "maximum": 150.0,
+              "unit": "mm"
+            },
+            "width": {
+              "type": "number",
+              "title": "Bracket width",
+              "default": 25.0,
+              "minimum": 10.0,
+              "maximum": 150.0,
+              "unit": "mm"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Thickness",
+              "default": 4.5,
+              "minimum": 2.0,
+              "maximum": 15.0,
+              "unit": "mm"
+            },
+            "hole_diameter": {
+              "type": "number",
+              "title": "Hole diameter",
+              "default": 5.5,
+              "minimum": 2.0,
+              "maximum": 14.0,
+              "x-solidcraft-section": "Mounting & ribs",
+              "unit": "mm"
+            },
+            "holes_per_flange": {
+              "type": "integer",
+              "title": "Holes per flange",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 2
+            },
+            "ribs": {
+              "type": "boolean",
+              "title": "Corner stiffening ribs",
+              "default": true
+            }
+          },
+          "x-solidcraft-submit-label": "Create Z-Offset",
+          "x-solidcraft-icon": "icons/z-offset.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -108,14 +328,65 @@
           "title": "35 mm DIN-Rail Clip (TH35)",
           "x-solidcraft-field-order": "declared",
           "properties": {
-            "width": { "type": "number", "title": "Clip width (mm)", "default": 22.0, "minimum": 8.0, "maximum": 80.0 },
-            "plate_length": { "type": "number", "title": "Mounting plate length (mm)", "default": 54.0, "minimum": 44.0, "maximum": 140.0 },
-            "plate_thickness": { "type": "number", "title": "Plate thickness (mm)", "default": 4.0, "minimum": 2.5, "maximum": 10.0 },
-            "clearance": { "type": "number", "title": "DIN rail fit clearance (mm)", "default": 0.25, "minimum": 0.0, "maximum": 0.8 },
-            "hole_diameter": { "type": "number", "title": "Mounting hole diameter (mm, 0 = none)", "default": 4.2, "minimum": 0.0, "maximum": 10.0 },
-            "hole_spacing": { "type": "number", "title": "Hole spacing (mm)", "default": 30.0, "minimum": 12.0, "maximum": 120.0 },
-            "release_tab": { "type": "boolean", "title": "Spring release tab", "default": true }
-          }
+            "width": {
+              "type": "number",
+              "title": "Clip width",
+              "default": 22.0,
+              "minimum": 8.0,
+              "maximum": 80.0,
+              "x-solidcraft-section": "Clip geometry",
+              "unit": "mm"
+            },
+            "plate_length": {
+              "type": "number",
+              "title": "Mounting plate length",
+              "default": 54.0,
+              "minimum": 44.0,
+              "maximum": 140.0,
+              "unit": "mm"
+            },
+            "plate_thickness": {
+              "type": "number",
+              "title": "Plate thickness",
+              "default": 4.0,
+              "minimum": 2.5,
+              "maximum": 10.0,
+              "unit": "mm"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "DIN rail fit clearance",
+              "default": 0.25,
+              "minimum": 0.0,
+              "maximum": 0.8,
+              "unit": "mm"
+            },
+            "hole_diameter": {
+              "type": "number",
+              "title": "Mounting hole diameter (0 = none)",
+              "default": 4.2,
+              "minimum": 0.0,
+              "maximum": 10.0,
+              "x-solidcraft-section": "Mounting holes & latch",
+              "unit": "mm"
+            },
+            "hole_spacing": {
+              "type": "number",
+              "title": "Hole spacing",
+              "default": 30.0,
+              "minimum": 12.0,
+              "maximum": 120.0,
+              "unit": "mm"
+            },
+            "release_tab": {
+              "type": "boolean",
+              "title": "Spring release tab",
+              "default": true
+            }
+          },
+          "x-solidcraft-submit-label": "Create DIN-Rail Clip",
+          "x-solidcraft-icon": "icons/din-rail.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -126,12 +397,46 @@
           "title": "3-Axis Inside Corner Brace",
           "x-solidcraft-field-order": "declared",
           "properties": {
-            "size": { "type": "number", "title": "Brace leg size (mm)", "default": 45.0, "minimum": 25.0, "maximum": 150.0 },
-            "thickness": { "type": "number", "title": "Wall thickness (mm)", "default": 5.0, "minimum": 2.0, "maximum": 15.0 },
-            "hole_diameter": { "type": "number", "title": "Hole diameter (mm)", "default": 4.5, "minimum": 2.0, "maximum": 12.0 },
-            "countersink": { "type": "boolean", "title": "Countersink holes", "default": true },
-            "ribs": { "type": "boolean", "title": "Diagonal corner rib", "default": true }
-          }
+            "size": {
+              "type": "number",
+              "title": "Brace leg size",
+              "default": 45.0,
+              "minimum": 25.0,
+              "maximum": 150.0,
+              "x-solidcraft-section": "Dimensions",
+              "unit": "mm"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 5.0,
+              "minimum": 2.0,
+              "maximum": 15.0,
+              "unit": "mm"
+            },
+            "hole_diameter": {
+              "type": "number",
+              "title": "Hole diameter",
+              "default": 4.5,
+              "minimum": 2.0,
+              "maximum": 12.0,
+              "x-solidcraft-section": "Mounting & ribs",
+              "unit": "mm"
+            },
+            "countersink": {
+              "type": "boolean",
+              "title": "Countersink holes",
+              "default": true
+            },
+            "ribs": {
+              "type": "boolean",
+              "title": "Diagonal corner rib",
+              "default": true
+            }
+          },
+          "x-solidcraft-submit-label": "Create Corner Brace",
+          "x-solidcraft-icon": "icons/corner-brace.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -147,19 +452,75 @@
               "title": "Plate shape",
               "default": "t-plate",
               "oneOf": [
-                { "const": "t-plate", "title": "T-Plate" },
-                { "const": "l-plate", "title": "L-Plate" },
-                { "const": "straight", "title": "Straight mending plate" }
-              ]
+                {
+                  "const": "t-plate",
+                  "title": "T-Plate"
+                },
+                {
+                  "const": "l-plate",
+                  "title": "L-Plate"
+                },
+                {
+                  "const": "straight",
+                  "title": "Straight mending plate"
+                }
+              ],
+              "x-solidcraft-section": "Plate geometry"
             },
-            "arm_length": { "type": "number", "title": "Arm length (mm)", "default": 60.0, "minimum": 25.0, "maximum": 200.0 },
-            "arm_width": { "type": "number", "title": "Arm width (mm)", "default": 20.0, "minimum": 10.0, "maximum": 60.0 },
-            "thickness": { "type": "number", "title": "Thickness (mm)", "default": 4.0, "minimum": 2.0, "maximum": 12.0 },
-            "hole_diameter": { "type": "number", "title": "Hole diameter (mm)", "default": 4.5, "minimum": 2.0, "maximum": 14.0 },
-            "holes_per_arm": { "type": "integer", "title": "Holes per arm", "default": 2, "minimum": 1, "maximum": 3 },
-            "slotted": { "type": "boolean", "title": "Slotted adjustment holes", "default": false },
-            "countersink": { "type": "boolean", "title": "Countersink holes", "default": true }
-          }
+            "arm_length": {
+              "type": "number",
+              "title": "Arm length",
+              "default": 60.0,
+              "minimum": 25.0,
+              "maximum": 200.0,
+              "unit": "mm"
+            },
+            "arm_width": {
+              "type": "number",
+              "title": "Arm width",
+              "default": 20.0,
+              "minimum": 10.0,
+              "maximum": 60.0,
+              "unit": "mm"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Thickness",
+              "default": 4.0,
+              "minimum": 2.0,
+              "maximum": 12.0,
+              "unit": "mm"
+            },
+            "hole_diameter": {
+              "type": "number",
+              "title": "Hole diameter",
+              "default": 4.5,
+              "minimum": 2.0,
+              "maximum": 14.0,
+              "x-solidcraft-section": "Mounting holes",
+              "unit": "mm"
+            },
+            "holes_per_arm": {
+              "type": "integer",
+              "title": "Holes per arm",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 3
+            },
+            "slotted": {
+              "type": "boolean",
+              "title": "Slotted adjustment holes",
+              "default": false
+            },
+            "countersink": {
+              "type": "boolean",
+              "title": "Countersink holes",
+              "default": true
+            }
+          },
+          "x-solidcraft-submit-label": "Create Joining Plate",
+          "x-solidcraft-icon": "icons/t-plate.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -170,14 +531,65 @@
           "title": "Heavy-Duty Shelf Bracket",
           "x-solidcraft-field-order": "declared",
           "properties": {
-            "depth": { "type": "number", "title": "Shelf depth (mm)", "default": 140.0, "minimum": 60.0, "maximum": 250.0 },
-            "height": { "type": "number", "title": "Wall height (mm)", "default": 120.0, "minimum": 60.0, "maximum": 250.0 },
-            "width": { "type": "number", "title": "Bracket width (mm)", "default": 25.0, "minimum": 15.0, "maximum": 60.0 },
-            "thickness": { "type": "number", "title": "Arm thickness (mm)", "default": 6.0, "minimum": 4.0, "maximum": 15.0 },
-            "brace_thickness": { "type": "number", "title": "Diagonal brace thickness (mm)", "default": 8.0, "minimum": 4.0, "maximum": 20.0 },
-            "hole_diameter": { "type": "number", "title": "Hole diameter (mm)", "default": 5.0, "minimum": 3.0, "maximum": 10.0 },
-            "countersink": { "type": "boolean", "title": "Countersink holes", "default": true }
-          }
+            "depth": {
+              "type": "number",
+              "title": "Shelf depth",
+              "default": 140.0,
+              "minimum": 60.0,
+              "maximum": 250.0,
+              "x-solidcraft-section": "Dimensions",
+              "unit": "mm"
+            },
+            "height": {
+              "type": "number",
+              "title": "Wall height",
+              "default": 120.0,
+              "minimum": 60.0,
+              "maximum": 250.0,
+              "unit": "mm"
+            },
+            "width": {
+              "type": "number",
+              "title": "Bracket width",
+              "default": 25.0,
+              "minimum": 15.0,
+              "maximum": 60.0,
+              "unit": "mm"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Arm thickness",
+              "default": 6.0,
+              "minimum": 4.0,
+              "maximum": 15.0,
+              "unit": "mm"
+            },
+            "brace_thickness": {
+              "type": "number",
+              "title": "Diagonal brace thickness",
+              "default": 8.0,
+              "minimum": 4.0,
+              "maximum": 20.0,
+              "unit": "mm"
+            },
+            "hole_diameter": {
+              "type": "number",
+              "title": "Hole diameter",
+              "default": 5.0,
+              "minimum": 3.0,
+              "maximum": 10.0,
+              "x-solidcraft-section": "Mounting holes",
+              "unit": "mm"
+            },
+            "countersink": {
+              "type": "boolean",
+              "title": "Countersink holes",
+              "default": true
+            }
+          },
+          "x-solidcraft-submit-label": "Create Shelf Bracket",
+          "x-solidcraft-icon": "icons/shelf-bracket.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -188,35 +600,134 @@
           "title": "Desk / Shelf Edge C-Clamp",
           "x-solidcraft-field-order": "declared",
           "properties": {
-            "max_opening": { "type": "number", "title": "Max. board thickness / opening (mm)", "default": 40.0, "minimum": 10.0, "maximum": 100.0 },
-            "min_thickness": { "type": "number", "title": "Min. board thickness (mm, sets bolt length)", "default": 15.0, "minimum": 3.0, "maximum": 95.0 },
-            "jaw_depth": { "type": "number", "title": "Jaw depth onto the board (mm)", "default": 40.0, "minimum": 20.0, "maximum": 120.0 },
-            "width": { "type": "number", "title": "Clamp width (mm)", "default": 30.0, "minimum": 15.0, "maximum": 100.0 },
-            "thickness": { "type": "number", "title": "Wall thickness (mm)", "default": 6.0, "minimum": 3.0, "maximum": 15.0 },
+            "max_opening": {
+              "type": "number",
+              "title": "Max. board thickness / opening",
+              "default": 40.0,
+              "minimum": 10.0,
+              "maximum": 100.0,
+              "x-solidcraft-section": "Jaw & clamp",
+              "unit": "mm"
+            },
+            "min_thickness": {
+              "type": "number",
+              "title": "Min. board thickness (sets bolt length)",
+              "default": 15.0,
+              "minimum": 3.0,
+              "maximum": 95.0,
+              "unit": "mm"
+            },
+            "jaw_depth": {
+              "type": "number",
+              "title": "Jaw depth onto the board",
+              "default": 40.0,
+              "minimum": 20.0,
+              "maximum": 120.0,
+              "unit": "mm"
+            },
+            "width": {
+              "type": "number",
+              "title": "Clamp width",
+              "default": 30.0,
+              "minimum": 15.0,
+              "maximum": 100.0,
+              "unit": "mm"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 6.0,
+              "minimum": 3.0,
+              "maximum": 15.0,
+              "unit": "mm"
+            },
             "bolt": {
               "type": "string",
               "title": "Clamping bolt",
               "default": "m8",
               "oneOf": [
-                { "const": "m6", "title": "M6" },
-                { "const": "m8", "title": "M8" }
-              ]
+                {
+                  "const": "m6",
+                  "title": "M6"
+                },
+                {
+                  "const": "m8",
+                  "title": "M8"
+                }
+              ],
+              "x-solidcraft-section": "Clamping bolt"
             },
-            "clearance": { "type": "number", "title": "Nut / bolt fit clearance (mm)", "default": 0.3, "minimum": 0.0, "maximum": 1.0 },
+            "clearance": {
+              "type": "number",
+              "title": "Nut / bolt fit clearance",
+              "default": 0.3,
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "unit": "mm"
+            },
             "mount": {
               "type": "string",
               "title": "Mount on top jaw",
               "default": "plate",
               "oneOf": [
-                { "const": "plate", "title": "Plate with two screw holes" },
-                { "const": "boss", "title": "Round boss with hole" },
-                { "const": "none", "title": "None" }
-              ]
+                {
+                  "const": "plate",
+                  "title": "Plate with two screw holes"
+                },
+                {
+                  "const": "boss",
+                  "title": "Round boss with hole"
+                },
+                {
+                  "const": "none",
+                  "title": "None"
+                }
+              ],
+              "x-solidcraft-section": "Top jaw mount"
             },
-            "mount_size": { "type": "number", "title": "Plate length / boss height (mm)", "default": 30.0, "minimum": 5.0, "maximum": 80.0 },
-            "mount_hole": { "type": "number", "title": "Mount hole diameter (mm)", "default": 5.0, "minimum": 2.0, "maximum": 12.0 },
-            "countersink": { "type": "boolean", "title": "Countersink plate holes", "default": true }
-          }
+            "mount_size": {
+              "type": "number",
+              "title": "Plate length / boss height",
+              "default": 30.0,
+              "minimum": 5.0,
+              "maximum": 80.0,
+              "x-solidcraft-visible-when": {
+                "field": "mount",
+                "in": [
+                  "plate",
+                  "boss"
+                ]
+              },
+              "unit": "mm"
+            },
+            "mount_hole": {
+              "type": "number",
+              "title": "Mount hole diameter",
+              "default": 5.0,
+              "minimum": 2.0,
+              "maximum": 12.0,
+              "x-solidcraft-visible-when": {
+                "field": "mount",
+                "in": [
+                  "plate",
+                  "boss"
+                ]
+              },
+              "unit": "mm"
+            },
+            "countersink": {
+              "type": "boolean",
+              "title": "Countersink plate holes",
+              "default": true,
+              "x-solidcraft-visible-when": {
+                "field": "mount",
+                "eq": "plate"
+              }
+            }
+          },
+          "x-solidcraft-submit-label": "Create Desk Clamp",
+          "x-solidcraft-icon": "icons/desk-clamp.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       }
     ]

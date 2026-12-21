@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Z-Offset</title>
+  <path d="M10 42 L30 42 L30 16 L54 16 L54 24 L38 24 L38 50 L10 50 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="18" cy="46" r="2.2" fill="#e2e8ef" stroke="#34465b" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="46" cy="20" r="2.2" fill="#e2e8ef" stroke="#34465b" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

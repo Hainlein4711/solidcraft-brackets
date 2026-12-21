@@ -4,7 +4,7 @@
 
 Parametric mounting brackets and clamps for [SolidCraft](https://solidcraft.io/): gusseted and slotted L-brackets, 3-axis inside corner braces, T/L/straight joining plates, heavy-duty shelf brackets, round pipe and rectangular beam U-saddle clamps, Z-offset step brackets, 35 mm TH35 DIN-rail snap-on clips, and desk-edge C-clamps with a captive nut.
 
-**Requires SolidCraft 0.57.0 or newer.** If the install fails, update SolidCraft first.
+**Requires SolidCraft 0.68.0 or newer.** If the install fails, update SolidCraft first.
 
 ## Install
 

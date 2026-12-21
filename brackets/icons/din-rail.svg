@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>DIN-Rail Clip</title>
+  <path d="M12 18 L52 18 L52 26 L44 26 L44 42 L50 42 L50 48 L36 48 L36 26 L26 26 L26 48 L14 48 L14 42 L20 42 L20 26 L12 26 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M26 36 L36 36" fill="none" stroke="#c06f00" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

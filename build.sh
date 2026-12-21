@@ -8,5 +8,5 @@ wasm-tools component new crate/target/wasm32-unknown-unknown/release/brackets.wa
 "$CLI" plugin check brackets
 "$CLI" plugin test brackets --require-cases
 rm -f brackets.zip
-(cd brackets && zip -q ../brackets.zip plugin.json brackets.wasm)
+(cd brackets && zip -rq ../brackets.zip plugin.json brackets.wasm icons)
 echo "done: brackets.zip"
