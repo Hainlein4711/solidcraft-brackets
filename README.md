@@ -55,6 +55,13 @@ The width must fit the nut pocket (at least 19.8 mm for M8 and 16.3 mm for M6 at
 |---|---|---|---|
 | ![Corner brace](images/corner-brace.png) | ![T-plate](images/t-plate.png) | ![Shelf bracket](images/shelf-bracket.png) | ![Desk clamp](images/desk-clamp.png) |
 
+## Works well with
+
+- **[Extrusion Kit](https://workshop.solidcraft.io/plugin/hainlein/extrusion-kit)** — Pair brackets with 2020/3030/4040 aluminum extrusion end caps, T-nuts, and cable clips.
+- **[Enclosures](https://workshop.solidcraft.io/plugin/hainlein/enclosures)** — Mount electronics boxes on walls, desks, or 35 mm DIN rails.
+- **[FDM Mounts & Hardware](https://workshop.solidcraft.io/plugin/hainlein/fdm-mounts)** — Add keyhole slots, magnet pockets, and zip-tie anchors to custom brackets.
+- **[FDM Toolkit](https://workshop.solidcraft.io/plugin/hainlein/fdm-toolkit)** — Add heat-set inserts, nut pockets, and check overhang angles before printing.
+
 ## Feedback
 
 Found a bug or missing a bracket style? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/brackets) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-brackets/issues). Every comment is read and answered.
