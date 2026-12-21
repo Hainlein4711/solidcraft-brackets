@@ -3,10 +3,10 @@
   "id": "brackets",
   "name": "Brackets",
   "kind": "plugin",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "licence": "Apache-2.0",
   "min_app_version": "0.57.0",
-  "summary": "Parametric brackets & clamps: L-brackets, corner braces, T/L plates, shelf brackets, U-saddles, Z-offset & DIN-rail clips, desk-edge C-clamps.",
+  "summary": "Print your own brackets in your sizes: L-brackets with gussets, corner braces, T/L plates, shelf brackets, pipe saddles, Z-offsets, DIN-rail clips, desk clamps.",
   "description": "README.md",
   "category": "brackets",
   "tags": [
@@ -24,7 +24,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "brackets-0.3.0.zip",
+      "asset": "brackets-0.3.1.zip",
       "role": "package"
     },
     {

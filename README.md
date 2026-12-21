@@ -4,6 +4,8 @@
 
 Parametric mounting brackets and clamps for [SolidCraft](https://solidcraft.io/): gusseted and slotted L-brackets, 3-axis inside corner braces, T/L/straight joining plates, heavy-duty shelf brackets, round pipe and rectangular beam U-saddle clamps, Z-offset step brackets, 35 mm TH35 DIN-rail snap-on clips, and desk-edge C-clamps with a captive nut.
 
+**Requires SolidCraft 0.57.0 or newer.** If the install fails, update SolidCraft first.
+
 ## Install
 
 1. **SolidCraft Workshop:** Open Brackets on [SolidCraft Workshop](https://workshop.solidcraft.io) and click **Open in SolidCraft**.
@@ -55,7 +57,7 @@ The width must fit the nut pocket (at least 19.8 mm for M8 and 16.3 mm for M6 at
 
 ## Feedback
 
-Found a bug or missing a bracket style? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/brackets) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-brackets/issues).
+Found a bug or missing a bracket style? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/brackets) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-brackets/issues). Every comment is read and answered.
 
 ## Build & Test
 

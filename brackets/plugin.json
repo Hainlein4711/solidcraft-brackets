@@ -1,7 +1,7 @@
 {
   "id": "brackets",
   "name": "Brackets",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "min_host_version": "0.57.0",
   "description": "Parametric mounting brackets and clamps: gusseted L-brackets, 3-axis corner braces, T/L joining plates, shelf brackets, U-saddle clamps, Z-offset brackets, 35 mm DIN-rail clips, and desk-edge C-clamps with a captive nut.",
   "capabilities": ["commands@0.2"],
