@@ -49,6 +49,10 @@ The clamp is modelled lying on its side, as it prints: X runs from the spine ont
 
 The width must fit the nut pocket (at least 19.8 mm for M8 and 16.3 mm for M6 at 0.3 mm clearance), and the jaw depth must clear it by 3 mm on each side. The reply names the bolt and the stock bolt length that reaches from the board at `max_opening` down to `min_thickness`; put a pad on the bolt tip so it does not mark the board.
 
+## In SolidCraft
+
+![Brackets in SolidCraft](images/in-app.png)
+
 ### Preview (`v0.3.0`)
 
 | Corner brace | T-plate | Shelf bracket | Desk clamp |
