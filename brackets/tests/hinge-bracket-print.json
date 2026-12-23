@@ -1,0 +1,5 @@
+{
+  "entry": "hinge-bracket",
+  "params": {"layout": "print", "holes_per_leg": 1},
+  "expect": { "model": {"body_count": 2, "total": {"volume_mm3": 19437.41}}, "tolerance": 1e-4 }
+}

@@ -1,0 +1,1 @@
+{ "entry": "hinge-bracket", "params": { "width": 18.0 }, "expect": { "error": "invalid_input", "message": "for the M5 bolt" } }

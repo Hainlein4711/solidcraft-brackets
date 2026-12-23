@@ -1,0 +1,5 @@
+{
+  "entry": "pipe-clamp",
+  "params": {"mount": "none", "pipe_diameter": 6.0, "bolt": "m3", "width": 12.0, "thickness": 3.0},
+  "expect": { "model": {"body_count": 2, "total": {"volume_mm3": 3230.43}}, "tolerance": 1e-4 }
+}

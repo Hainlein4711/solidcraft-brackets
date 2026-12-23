@@ -1,0 +1,5 @@
+{
+  "entry": "pipe-clamp",
+  "params": {"mount": "center", "pipe_diameter": 40.0, "liner": 1.5, "bolt": "m6", "mount_hole": 5.0, "standoff": 10.0},
+  "expect": { "model": {"body_count": 2, "total": {"volume_mm3": 40712.24}}, "tolerance": 1e-4 }
+}

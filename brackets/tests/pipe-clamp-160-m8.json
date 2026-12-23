@@ -1,0 +1,5 @@
+{
+  "entry": "pipe-clamp",
+  "params": {"pipe_diameter": 160.0, "bolt": "m8", "width": 40.0, "thickness": 8.0, "gap": 4.0, "flange_length": 25.0, "mount_hole": 6.0},
+  "expect": { "model": {"body_count": 2, "total": {"volume_mm3": 424282.96}}, "tolerance": 1e-4 }
+}
