@@ -4,7 +4,10 @@ mod common;
 mod corner_brace;
 mod desk_clamp;
 mod din_rail;
+mod hardware;
+mod hinge_bracket;
 mod l_bracket;
+mod pipe_clamp;
 mod shelf_bracket;
 mod t_plate;
 mod u_saddle;
@@ -23,7 +26,9 @@ mod component {
     use crate::corner_brace;
     use crate::desk_clamp;
     use crate::din_rail;
+    use crate::hinge_bracket;
     use crate::l_bracket;
+    use crate::pipe_clamp;
     use crate::shelf_bracket;
     use crate::t_plate;
     use crate::u_saddle;
@@ -44,6 +49,8 @@ mod component {
                 "t-plate" => run_t_plate(&params),
                 "shelf-bracket" => run_shelf(&params),
                 "desk-clamp" => run_desk_clamp(&params),
+                "pipe-clamp" => run_pipe_clamp(&params),
+                "hinge-bracket" => run_hinge_bracket(&params),
                 other => Err(invalid("entry", format!("unknown entry: {other}"))),
             };
             if result.is_ok() {
@@ -134,6 +141,32 @@ mod component {
         let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
         let body = run_steps(&desk_clamp::steps(&r, origin), desk_clamp::BODY)?;
         Ok(desk_clamp::reply(&r, &body).to_string())
+    }
+
+    fn run_pipe_clamp(params: &Value) -> Result<String, PluginError> {
+        let r = pipe_clamp::request(params).map_err(from_plan)?;
+        let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let [base, cap] = pipe_clamp::steps(&r, origin);
+        let bodies = [
+            run_steps(&base, pipe_clamp::BASE)?,
+            run_steps(&cap, pipe_clamp::CAP)?,
+        ];
+        Ok(pipe_clamp::reply(&r, &bodies).to_string())
+    }
+
+    fn run_hinge_bracket(params: &Value) -> Result<String, PluginError> {
+        let r = hinge_bracket::request(params).map_err(from_plan)?;
+        let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let ([a, b], turn) = hinge_bracket::steps(&r, origin);
+        let bodies = [
+            run_steps(&a, hinge_bracket::LEG_A)?,
+            run_steps(&b, hinge_bracket::LEG_B)?,
+        ];
+        if let Some(mut call) = turn {
+            call["bodies"] = json!([bodies[1]]);
+            commands::run("solid.move", &call.to_string())?;
+        }
+        Ok(hinge_bracket::reply(&r, &bodies).to_string())
     }
 
     fn created(reply: &str, fallback: &str) -> String {

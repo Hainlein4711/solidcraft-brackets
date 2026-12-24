@@ -1,0 +1,5 @@
+{
+  "entry": "hinge-bracket",
+  "params": {"angle": 135.0, "leg_a": 80.0, "leg_b": 60.0, "width": 60.0, "bolt": "m8", "holes_per_leg": 3, "countersink": false},
+  "expect": { "model": {"body_count": 2, "total": {"volume_mm3": 45055.21}}, "tolerance": 1e-4 }
+}

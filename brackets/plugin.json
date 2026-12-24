@@ -1,9 +1,9 @@
 {
   "id": "brackets",
   "name": "Brackets",
-  "version": "0.3.3",
+  "version": "0.4.0",
   "min_host_version": "0.68.0",
-  "description": "Parametric mounting brackets and clamps: gusseted L-brackets, 3-axis corner braces, T/L joining plates, shelf brackets, U-saddle clamps, Z-offset brackets, 35 mm DIN-rail clips, and desk-edge C-clamps with a captive nut.",
+  "description": "Parametric mounting brackets and clamps: L-brackets, hinged angle brackets, corner braces, T/L plates, shelf brackets, U-saddles, closing pipe clamps, Z-offsets, 35 mm DIN-rail clips, and desk clamps with a captive nut.",
   "capabilities": [
     "commands@0.2"
   ],
@@ -18,6 +18,7 @@
       "sketch.line",
       "sketch.finish",
       "solid.extrude",
+      "solid.move",
       "view.fit"
     ],
     "ribbon_groups": [
@@ -25,10 +26,12 @@
         "label": "Brackets",
         "entries": [
           "l-bracket",
+          "hinge-bracket",
           "corner-brace",
           "t-plate",
           "shelf-bracket",
           "u-saddle",
+          "pipe-clamp",
           "z-offset",
           "din-rail",
           "desk-clamp"
@@ -745,6 +748,303 @@
           },
           "x-solidcraft-submit-label": "Create Desk Clamp",
           "x-solidcraft-icon": "icons/desk-clamp.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "pipe-clamp",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Closing Pipe Clamp",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "pipe_diameter": {
+              "type": "number",
+              "title": "Pipe outer diameter",
+              "default": 25.0,
+              "minimum": 6.0,
+              "maximum": 160.0,
+              "x-solidcraft-section": "Pipe",
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-brackets#closing-pipe-clamp"
+            },
+            "liner": {
+              "type": "number",
+              "title": "Liner thickness (0 = none)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 5.0,
+              "unit": "mm"
+            },
+            "gap": {
+              "type": "number",
+              "title": "Gap between the halves",
+              "default": 2.0,
+              "minimum": 0.5,
+              "maximum": 4.0,
+              "unit": "mm"
+            },
+            "width": {
+              "type": "number",
+              "title": "Clamp width",
+              "default": 20.0,
+              "minimum": 10.0,
+              "maximum": 80.0,
+              "x-solidcraft-section": "Clamp",
+              "unit": "mm"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 5.0,
+              "minimum": 3.0,
+              "maximum": 15.0,
+              "unit": "mm"
+            },
+            "bolt": {
+              "type": "string",
+              "title": "Clamping bolts",
+              "default": "m5",
+              "oneOf": [
+                {
+                  "const": "m3",
+                  "title": "M3"
+                },
+                {
+                  "const": "m4",
+                  "title": "M4"
+                },
+                {
+                  "const": "m5",
+                  "title": "M5"
+                },
+                {
+                  "const": "m6",
+                  "title": "M6"
+                },
+                {
+                  "const": "m8",
+                  "title": "M8"
+                }
+              ],
+              "x-solidcraft-section": "Clamping bolts"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Nut / bolt fit clearance",
+              "default": 0.3,
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "unit": "mm"
+            },
+            "mount": {
+              "type": "string",
+              "title": "Mounting",
+              "default": "flange",
+              "oneOf": [
+                {
+                  "const": "flange",
+                  "title": "Flanges with two screws"
+                },
+                {
+                  "const": "center",
+                  "title": "One screw under the pipe"
+                },
+                {
+                  "const": "none",
+                  "title": "None (loose clamp)"
+                }
+              ],
+              "x-solidcraft-section": "Mounting"
+            },
+            "standoff": {
+              "type": "number",
+              "title": "Wall to pipe distance",
+              "default": 8.0,
+              "minimum": 3.0,
+              "maximum": 100.0,
+              "x-solidcraft-visible-when": {
+                "field": "mount",
+                "in": [
+                  "flange",
+                  "center"
+                ]
+              },
+              "unit": "mm"
+            },
+            "flange_length": {
+              "type": "number",
+              "title": "Flange length",
+              "default": 18.0,
+              "minimum": 10.0,
+              "maximum": 60.0,
+              "x-solidcraft-visible-when": {
+                "field": "mount",
+                "eq": "flange"
+              },
+              "unit": "mm"
+            },
+            "mount_hole": {
+              "type": "number",
+              "title": "Mounting hole diameter",
+              "default": 4.5,
+              "minimum": 2.5,
+              "maximum": 12.0,
+              "x-solidcraft-visible-when": {
+                "field": "mount",
+                "in": [
+                  "flange",
+                  "center"
+                ]
+              },
+              "unit": "mm"
+            },
+            "countersink": {
+              "type": "boolean",
+              "title": "Countersink flange holes",
+              "default": true,
+              "x-solidcraft-visible-when": {
+                "field": "mount",
+                "eq": "flange"
+              }
+            }
+          },
+          "x-solidcraft-submit-label": "Create Pipe Clamp",
+          "x-solidcraft-icon": "icons/pipe-clamp.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "hinge-bracket",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Hinged Angle Bracket",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "leg_a": {
+              "type": "number",
+              "title": "Leg A length",
+              "default": 50.0,
+              "minimum": 20.0,
+              "maximum": 200.0,
+              "x-solidcraft-section": "Dimensions",
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-brackets#hinged-angle-bracket"
+            },
+            "leg_b": {
+              "type": "number",
+              "title": "Leg B length",
+              "default": 50.0,
+              "minimum": 20.0,
+              "maximum": 200.0,
+              "unit": "mm"
+            },
+            "width": {
+              "type": "number",
+              "title": "Bracket width",
+              "default": 40.0,
+              "minimum": 18.0,
+              "maximum": 150.0,
+              "unit": "mm"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Leg thickness",
+              "default": 5.0,
+              "minimum": 3.0,
+              "maximum": 15.0,
+              "unit": "mm"
+            },
+            "layout": {
+              "type": "string",
+              "title": "Layout",
+              "default": "assembled",
+              "oneOf": [
+                {
+                  "const": "assembled",
+                  "title": "Assembled at the angle"
+                },
+                {
+                  "const": "print",
+                  "title": "Both legs flat for printing"
+                }
+              ],
+              "x-solidcraft-section": "Position"
+            },
+            "angle": {
+              "type": "number",
+              "title": "Angle between the legs",
+              "default": 90.0,
+              "minimum": 0.0,
+              "maximum": 180.0,
+              "x-solidcraft-visible-when": {
+                "field": "layout",
+                "eq": "assembled"
+              },
+              "unit": "deg"
+            },
+            "bolt": {
+              "type": "string",
+              "title": "Hinge bolt",
+              "default": "m5",
+              "oneOf": [
+                {
+                  "const": "m3",
+                  "title": "M3"
+                },
+                {
+                  "const": "m4",
+                  "title": "M4"
+                },
+                {
+                  "const": "m5",
+                  "title": "M5"
+                },
+                {
+                  "const": "m6",
+                  "title": "M6"
+                },
+                {
+                  "const": "m8",
+                  "title": "M8"
+                }
+              ],
+              "x-solidcraft-section": "Hinge bolt"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Lug / nut fit clearance",
+              "default": 0.3,
+              "minimum": 0.1,
+              "maximum": 1.0,
+              "unit": "mm"
+            },
+            "hole_diameter": {
+              "type": "number",
+              "title": "Hole diameter",
+              "default": 4.5,
+              "minimum": 2.0,
+              "maximum": 12.0,
+              "x-solidcraft-section": "Mounting holes",
+              "unit": "mm"
+            },
+            "holes_per_leg": {
+              "type": "integer",
+              "title": "Holes per leg",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 3
+            },
+            "countersink": {
+              "type": "boolean",
+              "title": "Countersink holes",
+              "default": true
+            }
+          },
+          "x-solidcraft-submit-label": "Create Hinged Bracket",
+          "x-solidcraft-icon": "icons/hinge-bracket.svg",
           "x-solidcraft-sections": "collapsible"
         }
       }

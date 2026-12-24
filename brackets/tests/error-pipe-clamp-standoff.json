@@ -1,0 +1,1 @@
+{ "entry": "pipe-clamp", "params": { "pipe_diameter": 8.0, "standoff": 3.0 }, "expect": { "error": "invalid_input", "message": "for the bolts and nuts" } }
