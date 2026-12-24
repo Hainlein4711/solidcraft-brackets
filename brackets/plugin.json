@@ -1,7 +1,7 @@
 {
   "id": "brackets",
   "name": "Brackets",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "min_host_version": "0.68.0",
   "description": "Parametric mounting brackets and clamps: L-brackets, hinged angle brackets, corner braces, T/L plates, shelf brackets, U-saddles, closing pipe clamps, Z-offsets, 35 mm DIN-rail clips, and desk clamps with a captive nut.",
   "capabilities": [
