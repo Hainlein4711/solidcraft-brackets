@@ -1,0 +1,17 @@
+{
+  "entry": "din-rail",
+  "params": {
+    "clearance": 0.8,
+    "release_tab": false,
+    "hole_diameter": 0,
+    "plate_length": 44
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 10484.096
+      }
+    }
+  }
+}

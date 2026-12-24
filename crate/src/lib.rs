@@ -1,6 +1,8 @@
 #![cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
 
 mod common;
+#[cfg(test)]
+mod probe;
 mod corner_brace;
 mod desk_clamp;
 mod din_rail;

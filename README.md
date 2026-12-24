@@ -28,8 +28,12 @@ The plugin requests no folder access, no command groups, and no network permissi
 | `brackets.u-saddle` | Round pipe or rectangular beam U-saddle clamp with mounting flanges and bolt holes. |
 | `brackets.pipe-clamp` | Closing two-part pipe clamp: a cap bolts onto a base with captive M3–M8 nuts; screw flanges, one screw under the pipe, or no mount. |
 | `brackets.z-offset` | Z-offset step bracket with optional corner stiffening ribs and 1–2 holes per flange. |
-| `brackets.din-rail` | 35 mm EN 60715 (TH35) DIN-rail snap-on mounting clip with spring latch and release tab. |
+| `brackets.din-rail` | 35 mm EN 60715 (TH35) DIN-rail snap-on mounting clip with a fixed hook, a spring latch and a release tab, for rail flanges 1.0 to 1.5 mm thick. |
 | `brackets.desk-clamp` | Printable C-clamp for a desk or shelf edge: M6/M8 clamping bolt through a captive hex-nut pocket in the bottom jaw, and a screw plate or round boss on the top jaw. |
+
+### DIN-rail clip
+
+Hook the clip over the upper edge of the rail and press its lower edge on until the latch clicks. To take it off, press the release tab towards the plate. The clip covers the middle of the mounting plate, so the two screws sit above and below it: with the default 0.25 mm clearance and 4.2 mm holes the hole spacing must be at least 51.9 mm. A hole diameter of 0 leaves the holes out and allows plates down to 44 mm.
 
 ### Desk clamp
 
