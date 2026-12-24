@@ -1,0 +1,1 @@
+{"entry": "hinge-bracket", "params": {"slotted": true, "slot_travel": 40.0}, "expect": {"error": "invalid_input", "message": "Leg A length: must be at least"}}

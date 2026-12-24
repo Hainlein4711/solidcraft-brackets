@@ -1,0 +1,1 @@
+{"entry": "shelf-bracket", "params": {"depth": 60.0, "slotted": true, "slot_travel": 30.0}, "expect": {"error": "invalid_input", "message": "Slot travel: must be at most"}}

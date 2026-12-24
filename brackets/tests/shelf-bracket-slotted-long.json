@@ -1,0 +1,5 @@
+{
+  "entry": "shelf-bracket",
+  "params": {"depth": 250.0, "height": 100.0, "width": 60.0, "slotted": true, "slot_travel": 20.0},
+  "expect": {"model": {"body_count": 1}}
+}

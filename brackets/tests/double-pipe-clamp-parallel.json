@@ -1,0 +1,5 @@
+{
+  "entry": "double-pipe-clamp",
+  "params": {},
+  "expect": {"model": {"body_count": 2}}
+}

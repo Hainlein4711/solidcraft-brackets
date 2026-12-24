@@ -1,0 +1,5 @@
+{
+  "entry": "hinge-bracket",
+  "params": {"slotted": true, "slot_travel": 20.0, "leg_a": 80.0, "holes_per_leg": 1, "angle": 60.0},
+  "expect": {"model": {"body_count": 2}}
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Double Pipe Clamp</title>
+  <path d="M3 30 L9 30 A10 10 0 0 1 29 30 L35 30 A10 10 0 0 1 55 30 L61 30 L61 23 L58 23 A15 15 0 0 0 32 20 A15 15 0 0 0 6 23 L3 23 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M3 36 L10 36 A9.5 9.5 0 0 0 28 36 L36 36 A9.5 9.5 0 0 0 54 36 L61 36 L61 52 L3 52 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="19" cy="33" r="8" fill="#e2e8ef" stroke="#34465b" stroke-width="2.0"/>
+  <circle cx="45" cy="33" r="8" fill="#e2e8ef" stroke="#34465b" stroke-width="2.0"/>
+  <path d="M32 14 L32 46" fill="none" stroke="#c06f00" stroke-width="4" stroke-linecap="round"/>
+</svg>

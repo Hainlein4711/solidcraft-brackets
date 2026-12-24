@@ -6,6 +6,7 @@ mod probe;
 mod corner_brace;
 mod desk_clamp;
 mod din_rail;
+mod double_pipe_clamp;
 mod hardware;
 mod hinge_bracket;
 mod host;
@@ -28,6 +29,7 @@ mod component {
     use crate::corner_brace;
     use crate::desk_clamp;
     use crate::din_rail;
+    use crate::double_pipe_clamp;
     use crate::hinge_bracket;
     use crate::host;
     use crate::l_bracket;
@@ -95,6 +97,7 @@ mod component {
                 "shelf-bracket" => run_shelf(&params),
                 "desk-clamp" => run_desk_clamp(&params),
                 "pipe-clamp" => run_pipe_clamp(&params),
+                "double-pipe-clamp" => run_double_pipe_clamp(&params),
                 "hinge-bracket" => run_hinge_bracket(&params),
                 other => Err(invalid("entry", format!("unknown entry: {other}"))),
             };
@@ -197,6 +200,16 @@ mod component {
             run_steps(&cap, pipe_clamp::CAP)?,
         ];
         Ok(pipe_clamp::reply(&r, &bodies).to_string())
+    }
+
+    fn run_double_pipe_clamp(params: &Value) -> Result<String, PluginError> {
+        let r = double_pipe_clamp::request(params).map_err(from_plan)?;
+        let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let bodies = double_pipe_clamp::steps(&r, origin)
+            .iter()
+            .map(|(name, steps)| run_steps(steps, name))
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(double_pipe_clamp::reply(&r, &bodies).to_string())
     }
 
     fn run_hinge_bracket(params: &Value) -> Result<String, PluginError> {

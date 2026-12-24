@@ -1,0 +1,5 @@
+{
+  "entry": "shelf-bracket",
+  "params": {"slotted": true},
+  "expect": {"model": {"body_count": 1}}
+}

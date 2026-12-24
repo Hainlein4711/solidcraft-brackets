@@ -2,7 +2,7 @@
 
 ![Brackets overview](images/workshop-card.png)
 
-Parametric mounting brackets and clamps for [SolidCraft](https://solidcraft.io/): gusseted and slotted L-brackets, 3-axis inside corner braces, T/L/straight joining plates, heavy-duty shelf brackets, round pipe and rectangular beam U-saddle clamps, Z-offset step brackets, 35 mm TH35 DIN-rail snap-on clips, desk-edge C-clamps with a captive nut, closing pipe clamps, and hinged angle brackets.
+Parametric mounting brackets and clamps for [SolidCraft](https://solidcraft.io/): gusseted and slotted L-brackets, 3-axis inside corner braces, T/L/straight joining plates, heavy-duty shelf brackets, round pipe and rectangular beam U-saddle clamps, Z-offset step brackets, 35 mm TH35 DIN-rail snap-on clips, desk-edge C-clamps with a captive nut, closing pipe clamps for one or two pipes, and hinged angle brackets.
 
 **Requires SolidCraft 0.68.0 or newer.** If the install fails, update SolidCraft first.
 
@@ -21,12 +21,13 @@ The plugin requests no folder access, no command groups, and no network permissi
 | Tool | Description |
 |---|---|
 | `brackets.l-bracket` | Parametric L-bracket with `none`/`center`/`double` gussets, 1–3 holes per leg, optional adjustment slots, and countersinks. |
-| `brackets.hinge-bracket` | Hinged angle bracket: two screw-down legs that turn about an M3–M8 bolt from 0° to 180° and lock when it is tightened. |
+| `brackets.hinge-bracket` | Hinged angle bracket: two screw-down legs that turn about an M3–M8 bolt from 0° to 180° and lock when it is tightened; optional adjustment slots. |
 | `brackets.corner-brace` | 3-axis inside corner brace with optional 45° stiffening rib and countersunk mounting holes. |
 | `brackets.t-plate` | Flat T-plate, L-plate, or straight mending plate with 1–3 holes per arm, optional slots, and countersinks. |
-| `brackets.shelf-bracket` | Heavy-duty shelf/wall support bracket with diagonal brace strut and countersunk mounting holes. |
+| `brackets.shelf-bracket` | Heavy-duty shelf/wall support bracket with a diagonal brace, screws beside it, and countersinks or adjustment slots. |
 | `brackets.u-saddle` | Round pipe or rectangular beam U-saddle clamp with mounting flanges and bolt holes. |
 | `brackets.pipe-clamp` | Closing two-part pipe clamp: a cap bolts onto a base with captive M3–M8 nuts; screw flanges, one screw under the pipe, or no mount. |
+| `brackets.double-pipe-clamp` | Joins two pipes of any two sizes from 6 to 100 mm, side by side with three bolts or crossed at 90° with four. |
 | `brackets.z-offset` | Z-offset step bracket with optional corner stiffening ribs and 1–2 holes per flange. |
 | `brackets.din-rail` | 35 mm EN 60715 (TH35) DIN-rail snap-on mounting clip with a fixed hook, a spring latch and a release tab, for rail flanges 1.0 to 1.5 mm thick. |
 | `brackets.desk-clamp` | Printable C-clamp for a desk or shelf edge: M6/M8 clamping bolt through a captive hex-nut pocket in the bottom jaw, and a screw plate or round boss on the top jaw. |
@@ -76,6 +77,34 @@ Builds two bodies, `Pipe clamp base` and `Pipe clamp cap`, in their closed posit
 
 The reply names the bolt length to buy. With a mount, `standoff` must leave room so that these bolts never reach the wall.
 
+### Double pipe clamp
+
+Joins two pipes, which may differ in size. It has no wall mount; use the closing pipe clamp for that.
+
+- **Side by side:** two bodies, `Double clamp base` and `Double clamp cap`, with one bolt between the pipes and one on each side. The nuts slide into the base from the side. Both halves print flat as they are.
+- **Crossed at 90°:** four square halves, two around each pipe, held by four bolts through the whole stack. The nuts sit in pockets behind pipe 1. Every half prints with its pipe upright and without supports; the print layout places them that way.
+
+| Field | Default | Range | What it does |
+|---|---|---|---|
+| `arrangement` | `parallel` | `parallel`, `crossed` | Pipes side by side, or crossed at 90°. |
+| `pipe_diameter_1`, `pipe_diameter_2` | 25 mm | 6–100 | Outer diameters of the pipes. |
+| `spacing` | 0 mm | 0–300 | Side by side only: distance between the pipe axes; 0 takes the smallest that leaves room for the bolt. |
+| `liner` | 0 mm | 0–5 | Thickness of a rubber strip around each pipe. |
+| `gap` | 2 mm | 0.5–4 | Space between the halves, so the bolts grip the pipes before the halves meet. |
+| `thickness` | 5 mm | 3–15 | Wall around the pipes and, when crossed, between them. |
+| `width` | 20 mm | 10–80 | Side by side only: clamp width along the pipes. A crossed clamp is as wide as its bolts need. |
+| `layout` | `assembled` | `assembled`, `print` | Crossed only: around the pipes, or all halves upright next to each other. |
+| `bolt` | `m5` | `m3`, `m4`, `m5`, `m6`, `m8` | Clamping bolts and their nuts. |
+| `clearance` | 0.3 mm | 0–1 | Added on each side of the nut pockets, to their height and to the bolt holes. |
+
+The reply names the number and length of the bolts. A crossed clamp needs long ones: M5 × 70 mm for two 25 mm pipes. Combinations that need more than 180 mm are refused.
+
+### Shelf bracket
+
+The outer faces of the arms go against the wall and the shelf, and the screws go in from the inside. The brace runs along one side, so a screwdriver reaches every screw straight; the width must leave room for the screw heads beside it. Print the bracket lying on the side with the brace, without supports.
+
+With `slotted`, both holes of the shelf arm and the wall hole near the corner become slots, and `slot_travel` (10 mm, 2–50) sets how far a screw can move. The outer wall hole stays round: put a screw into the slot, level the shelf, then lock it with a screw in the round hole, so the load cannot slide the bracket down. Slotted brackets have no countersinks; use pan-head screws or washers.
+
 ### Hinged angle bracket
 
 Builds two bodies, `Hinge bracket leg A` and `Hinge bracket leg B`. Tighten the bolt to lock the angle, or use a lock nut and leave it slightly loose for a hinge that keeps moving. At 90° the two mounting faces meet in a sharp outer corner, so the bracket fits into an inside corner.
@@ -91,7 +120,9 @@ Builds two bodies, `Hinge bracket leg A` and `Hinge bracket leg B`. Tighten the 
 | `clearance` | 0.3 mm | 0.1–1 | Between the lugs, on each side of the nut and added to the bolt hole. |
 | `hole_diameter` | 4.5 mm | 2–12 | Mounting holes. |
 | `holes_per_leg` | 2 | 1–3 | Holes across the width of each leg. |
-| `countersink` | on | | Countersink the holes on the inside of the legs. |
+| `slotted` | off | | Slots along the legs instead of round holes. |
+| `slot_travel` | 8 mm | 2–50 | How far a screw can move in its slot. |
+| `countersink` | on | | Countersink the holes on the inside of the legs; not with slots. |
 
 For a hinge that prints in one piece without a bolt, use `pip-hinge` in the [FDM Toolkit](https://workshop.solidcraft.io/plugin/hainlein/fdm-toolkit).
 
@@ -110,6 +141,12 @@ For a hinge that prints in one piece without a bolt, use `pip-hinge` in the [FDM
 | Closing pipe clamp | Hinged angle bracket |
 |---|---|
 | ![Closing pipe clamp](images/pipe-clamp.png) | ![Hinged angle bracket](images/hinge-bracket.png) |
+
+### New in `v0.5.0`
+
+| Double pipe clamp, side by side | Double pipe clamp, crossed |
+|---|---|
+| ![Double pipe clamp, side by side](images/double-pipe-clamp-parallel.png) | ![Double pipe clamp, crossed](images/double-pipe-clamp-crossed.png) |
 
 ## Works well with
 

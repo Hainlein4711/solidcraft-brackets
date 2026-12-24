@@ -1,0 +1,5 @@
+{
+  "entry": "double-pipe-clamp",
+  "params": {"arrangement": "crossed", "layout": "print"},
+  "expect": {"model": {"body_count": 4}}
+}

@@ -1,0 +1,5 @@
+{
+  "entry": "hinge-bracket",
+  "params": {"slotted": true},
+  "expect": {"model": {"body_count": 2}}
+}

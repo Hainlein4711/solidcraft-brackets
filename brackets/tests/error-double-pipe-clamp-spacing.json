@@ -1,0 +1,1 @@
+{"entry": "double-pipe-clamp", "params": {"spacing": 40.0}, "expect": {"error": "invalid_input", "message": "for the bolt between the pipes"}}

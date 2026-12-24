@@ -191,3 +191,26 @@ pub fn cone_step(
         uses_sketch: false,
     }
 }
+
+/// Cuts a slot of `travel` between its end centres through a plate of `thickness`. `start` is the
+/// first end centre on the plate's lower face; the slot runs along +X through a plate on Z, or
+/// along +Z through a plate on X.
+pub fn slot_steps(start: [f64; 3], diameter: f64, travel: f64, thickness: f64, plate_axis: &str) -> Vec<Step> {
+    const OVERRUN: f64 = 1.0;
+    let through = thickness + 2.0 * OVERRUN;
+    let (along, across) = if plate_axis == "X" { (2, 0) } else { (0, 2) };
+    let mut first = start;
+    first[across] -= OVERRUN;
+    let mut last = first;
+    last[along] += travel;
+    let mut corner = first;
+    corner[1] -= diameter / 2.0;
+    let mut size = [0.0, diameter, 0.0];
+    size[along] = travel;
+    size[across] = through;
+    vec![
+        cylinder_step(first, diameter, through, Some(plate_axis), "cut"),
+        cylinder_step(last, diameter, through, Some(plate_axis), "cut"),
+        box_step(false, None, corner, size, Some("cut")),
+    ]
+}

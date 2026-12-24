@@ -1,0 +1,5 @@
+{
+  "entry": "double-pipe-clamp",
+  "params": {"pipe_diameter_1": 20.0, "pipe_diameter_2": 32.0, "liner": 1.5, "spacing": 80.0},
+  "expect": {"model": {"body_count": 2}}
+}
