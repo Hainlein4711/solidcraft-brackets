@@ -1,0 +1,10 @@
+{
+  "entry": "din-rail",
+  "params": {
+    "hole_spacing": 40.0
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "so the screws clear the rail clip"
+  }
+}
