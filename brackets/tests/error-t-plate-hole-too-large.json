@@ -1,5 +1,5 @@
 {
   "entry": "t-plate",
   "params": { "arm_width": 15.0, "hole_diameter": 14.0 },
-  "expect": { "error": "invalid_input", "message": "side margin on arm_width" }
+  "expect": { "error": "invalid_input", "message": "side margin on Arm width" }
 }
