@@ -3,7 +3,7 @@
   "id": "brackets",
   "name": "Brackets",
   "kind": "plugin",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Print brackets in your sizes: L- and hinged brackets, corner braces, T/L plates, shelf brackets, single and double pipe clamps, DIN-rail clips, desk clamps.",
@@ -24,7 +24,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "brackets-0.5.0.zip",
+      "asset": "brackets-0.5.1.zip",
       "role": "package"
     },
     {
@@ -86,6 +86,7 @@
     {
       "path": "images/double-pipe-clamp-crossed.png",
       "role": "image"
-    }
+    },
+    { "path": "images/in-app.png", "role": "image" }
   ]
 }
