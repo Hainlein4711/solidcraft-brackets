@@ -1,9 +1,9 @@
 {
   "id": "brackets",
   "name": "Brackets",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "min_host_version": "0.68.0",
-  "description": "Parametric mounting brackets and clamps: L-brackets, hinged angle brackets, corner braces, T/L plates, shelf brackets, U-saddles, closing pipe clamps, Z-offsets, 35 mm DIN-rail clips, and desk clamps with a captive nut.",
+  "description": "Parametric mounting brackets and clamps: L-brackets, hinged angle brackets, corner braces, T/L plates, shelf brackets, U-saddles, single and double pipe clamps, Z-offsets, 35 mm DIN-rail clips, and desk clamps with a captive nut.",
   "capabilities": [
     "commands@0.2"
   ],
@@ -32,6 +32,7 @@
           "shelf-bracket",
           "u-saddle",
           "pipe-clamp",
+          "double-pipe-clamp",
           "z-offset",
           "din-rail",
           "desk-clamp"
@@ -602,10 +603,31 @@
               "unit": "mm",
               "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-brackets#readme"
             },
+            "slotted": {
+              "type": "boolean",
+              "title": "Slotted adjustment holes",
+              "default": false
+            },
+            "slot_travel": {
+              "type": "number",
+              "title": "Slot travel",
+              "default": 10.0,
+              "minimum": 2.0,
+              "maximum": 50.0,
+              "x-solidcraft-visible-when": {
+                "field": "slotted",
+                "eq": true
+              },
+              "unit": "mm"
+            },
             "countersink": {
               "type": "boolean",
               "title": "Countersink holes",
-              "default": true
+              "default": true,
+              "x-solidcraft-visible-when": {
+                "field": "slotted",
+                "eq": false
+              }
             }
           },
           "x-solidcraft-submit-label": "Create Shelf Bracket",
@@ -916,6 +938,157 @@
         }
       },
       {
+        "name": "double-pipe-clamp",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Double Pipe Clamp",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "arrangement": {
+              "type": "string",
+              "title": "Arrangement",
+              "default": "parallel",
+              "oneOf": [
+                {
+                  "const": "parallel",
+                  "title": "Side by side"
+                },
+                {
+                  "const": "crossed",
+                  "title": "Crossed at 90\u00b0"
+                }
+              ],
+              "x-solidcraft-section": "Pipes",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-brackets#double-pipe-clamp"
+            },
+            "pipe_diameter_1": {
+              "type": "number",
+              "title": "Pipe 1 outer diameter",
+              "default": 25.0,
+              "minimum": 6.0,
+              "maximum": 100.0,
+              "unit": "mm"
+            },
+            "pipe_diameter_2": {
+              "type": "number",
+              "title": "Pipe 2 outer diameter",
+              "default": 25.0,
+              "minimum": 6.0,
+              "maximum": 100.0,
+              "unit": "mm"
+            },
+            "spacing": {
+              "type": "number",
+              "title": "Distance between pipe axes (0 = smallest)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 300.0,
+              "x-solidcraft-visible-when": {
+                "field": "arrangement",
+                "eq": "parallel"
+              },
+              "unit": "mm"
+            },
+            "liner": {
+              "type": "number",
+              "title": "Liner thickness (0 = none)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 5.0,
+              "unit": "mm"
+            },
+            "gap": {
+              "type": "number",
+              "title": "Gap between the halves",
+              "default": 2.0,
+              "minimum": 0.5,
+              "maximum": 4.0,
+              "unit": "mm"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 5.0,
+              "minimum": 3.0,
+              "maximum": 15.0,
+              "x-solidcraft-section": "Clamp",
+              "unit": "mm"
+            },
+            "width": {
+              "type": "number",
+              "title": "Clamp width",
+              "default": 20.0,
+              "minimum": 10.0,
+              "maximum": 80.0,
+              "x-solidcraft-visible-when": {
+                "field": "arrangement",
+                "eq": "parallel"
+              },
+              "unit": "mm"
+            },
+            "layout": {
+              "type": "string",
+              "title": "Layout",
+              "default": "assembled",
+              "oneOf": [
+                {
+                  "const": "assembled",
+                  "title": "Assembled around the pipes"
+                },
+                {
+                  "const": "print",
+                  "title": "Halves upright for printing"
+                }
+              ],
+              "x-solidcraft-visible-when": {
+                "field": "arrangement",
+                "eq": "crossed"
+              }
+            },
+            "bolt": {
+              "type": "string",
+              "title": "Clamping bolts",
+              "default": "m5",
+              "oneOf": [
+                {
+                  "const": "m3",
+                  "title": "M3"
+                },
+                {
+                  "const": "m4",
+                  "title": "M4"
+                },
+                {
+                  "const": "m5",
+                  "title": "M5"
+                },
+                {
+                  "const": "m6",
+                  "title": "M6"
+                },
+                {
+                  "const": "m8",
+                  "title": "M8"
+                }
+              ],
+              "x-solidcraft-section": "Clamping bolts"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Nut / bolt fit clearance",
+              "default": 0.3,
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create Double Clamp",
+          "x-solidcraft-icon": "icons/double-pipe-clamp.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
         "name": "hinge-bracket",
         "effect": "edit",
         "input_schema": {
@@ -1037,10 +1210,31 @@
               "minimum": 1,
               "maximum": 3
             },
+            "slotted": {
+              "type": "boolean",
+              "title": "Slotted adjustment holes",
+              "default": false
+            },
+            "slot_travel": {
+              "type": "number",
+              "title": "Slot travel",
+              "default": 8.0,
+              "minimum": 2.0,
+              "maximum": 50.0,
+              "x-solidcraft-visible-when": {
+                "field": "slotted",
+                "eq": true
+              },
+              "unit": "mm"
+            },
             "countersink": {
               "type": "boolean",
               "title": "Countersink holes",
-              "default": true
+              "default": true,
+              "x-solidcraft-visible-when": {
+                "field": "slotted",
+                "eq": false
+              }
             }
           },
           "x-solidcraft-submit-label": "Create Hinged Bracket",

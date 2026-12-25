@@ -1,0 +1,1 @@
+{"entry": "double-pipe-clamp", "params": {"arrangement": "crossed", "pipe_diameter_1": 100.0, "pipe_diameter_2": 100.0}, "expect": {"error": "invalid_input", "message": "need bolts longer than 180 mm"}}

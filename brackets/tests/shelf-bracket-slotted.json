@@ -1,0 +1,5 @@
+{
+  "entry": "shelf-bracket",
+  "params": {"slotted": true},
+  "expect": {"model": {"body_count": 1, "total": {"volume_mm3": 48712.76}}, "tolerance": 1e-4}
+}

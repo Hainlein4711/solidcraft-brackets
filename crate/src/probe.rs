@@ -138,8 +138,8 @@ impl Model {
                     Shape::Cone { base: vec3(&p["base"]), axis: axis(p.get("axis")), r0: r, r1: r, height: num(&p["height"]) }
                 }
                 "solid.cone" => {
-                    let r0 = p.get("bottom_radius").or(p.get("radius")).map_or(f64::NAN, num);
-                    Shape::Cone { base: vec3(&p["base"]), axis: axis(p.get("axis")), r0, r1: num(&p["top_radius"]), height: num(&p["height"]) }
+                    let (r0, r1) = (num(&p["diameter"]) / 2.0, num(&p["top_diameter"]) / 2.0);
+                    Shape::Cone { base: vec3(&p["base"]), axis: axis(p.get("axis")), r0, r1, height: num(&p["height"]) }
                 }
                 "solid.extrude" => Shape::Prism(m.sketches.len() - 1, num(&p["distance"])),
                 other => panic!("the test model does not know {other}"),

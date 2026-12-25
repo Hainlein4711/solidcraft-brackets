@@ -1,0 +1,5 @@
+{
+  "entry": "double-pipe-clamp",
+  "params": {},
+  "expect": {"model": {"body_count": 2, "total": {"volume_mm3": 28428.22}}, "tolerance": 1e-4}
+}

@@ -1,0 +1,5 @@
+{
+  "entry": "double-pipe-clamp",
+  "params": {"arrangement": "crossed", "pipe_diameter_1": 12.0, "pipe_diameter_2": 40.0, "bolt": "m6"},
+  "expect": {"model": {"body_count": 4}}
+}

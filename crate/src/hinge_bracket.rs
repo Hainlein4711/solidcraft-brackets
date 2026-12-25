@@ -11,7 +11,7 @@ use serde_json::{Value, json};
 
 use crate::common::{
     PlanError, Step, boolean, box_step, choice, cone_step, cylinder_step, field, integer, number,
-    round,
+    round, slot_steps,
 };
 use crate::desk_clamp::standard_bolt_length;
 use crate::hardware::{
@@ -39,6 +39,8 @@ pub struct Request {
     pub clearance: f64,
     pub hole_diameter: f64,
     pub holes_per_leg: usize,
+    /// How far a screw can move along the leg; 0 for round holes.
+    pub slot_travel: f64,
     pub countersink: bool,
 }
 
@@ -80,6 +82,8 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
     }
     let bolt = choice(params, "bolt", "m5", &BOLTS)?;
     let hardware = hardware(&bolt).ok_or_else(|| field("bolt", "unknown size"))?;
+    let slotted = boolean(params, "slotted", false)?;
+    let slot_travel = number(params, "slot_travel", 8.0, (2.0, 50.0))?;
     let r = Request {
         leg_a: number(params, "leg_a", 50.0, (20.0, 200.0))?,
         leg_b: number(params, "leg_b", 50.0, (20.0, 200.0))?,
@@ -92,7 +96,9 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
         clearance: number(params, "clearance", 0.3, (0.1, 1.0))?,
         hole_diameter: number(params, "hole_diameter", 4.5, (2.0, 12.0))?,
         holes_per_leg: integer(params, "holes_per_leg", 2, (1, 3))?,
-        countersink: boolean(params, "countersink", true)?,
+        slot_travel: if slotted { slot_travel } else { 0.0 },
+        // A sunk head would lock the screw in one place of the slot.
+        countersink: boolean(params, "countersink", true)? && !slotted,
     };
     let l = layout(&r);
 
@@ -107,7 +113,7 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
     if r.holes_per_leg as f64 * (head + 2.0) > r.width {
         return Err(field("hole_diameter", "too large for bracket width and hole count"));
     }
-    let min_leg = l.lug + l.rib + head + 2.0;
+    let min_leg = l.lug + l.rib + head + r.slot_travel + 2.0;
     for (key, leg) in [("leg_a", r.leg_a), ("leg_b", r.leg_b)] {
         if leg < min_leg {
             return Err(field(key, format!("must be at least {} mm", up(min_leg))));
@@ -142,6 +148,10 @@ fn leg(r: &Request, l: &Layout, name: &str, axis_x: f64, side: f64, length: f64,
     let x = axis_x + side * (l.rib + end) / 2.0;
     for i in 0..r.holes_per_leg {
         let y = (i as f64 + 0.5) * w / r.holes_per_leg as f64;
+        if r.slot_travel > 0.0 {
+            out.extend(slot_steps([x - r.slot_travel / 2.0, y, 0.0], d, r.slot_travel, t, "Z"));
+            continue;
+        }
         out.push(cylinder_step([x, y, -OVERRUN], d, t + 2.0 * OVERRUN, None, "cut"));
         if r.countersink {
             let depth = (d / 2.0).min(t - 1.5);
@@ -218,6 +228,7 @@ pub fn reply(r: &Request, bodies: &[String; 2]) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::probe::Model;
 
     fn err(params: Value) -> &'static str {
         let PlanError::Field { field, .. } = request(&params).unwrap_err();
@@ -249,6 +260,32 @@ mod tests {
     fn the_lugs_fill_the_width_with_the_clearance_between_them() {
         let l = layout(&request(&json!({"width": 60.0, "clearance": 0.4})).unwrap());
         assert!((2.0 * l.outer_lug + l.middle_lug + 0.8 - 60.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn slots_let_the_screws_move_along_both_legs() {
+        let r = request(&json!({"slotted": true, "slot_travel": 12.0, "layout": "print"})).unwrap();
+        let l = layout(&r);
+        let ([a, b], _) = steps(&r, 0.0);
+        let axis_x = left_extent(&r, &l);
+        let mid = (l.rib + r.leg_a - l.lug) / 2.0;
+        for (leg, axis_x, side) in [(a, axis_x, 1.0), (b, axis_x - 2.0 * l.lug - PRINT_SPACE, -1.0)] {
+            let m = Model::new(&leg);
+            for y in [10.0, 30.0] {
+                let gaps = m.gaps([axis_x + side * (mid - 14.0), y, 1.0], [side, 0.0, 0.0], 28.0);
+                assert_eq!(gaps.len(), 1);
+                // travel plus the hole diameter
+                assert!((gaps[0].1 - gaps[0].0 - 16.5).abs() < 0.05, "{gaps:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn slots_need_longer_legs() {
+        assert!(request(&json!({"leg_a": 30.0})).is_ok());
+        assert_eq!(err(json!({"leg_a": 30.0, "slotted": true})), "leg_a");
+        // the travel of round holes does not matter
+        assert!(request(&json!({"leg_a": 30.0, "slot_travel": 50.0})).is_ok());
     }
 
     #[test]

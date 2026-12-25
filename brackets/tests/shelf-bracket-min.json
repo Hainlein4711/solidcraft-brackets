@@ -1,5 +1,5 @@
 {
   "entry": "shelf-bracket",
-  "params": { "depth": 60.0, "height": 60.0, "width": 15.0, "thickness": 4.0, "brace_thickness": 20.0, "hole_diameter": 3.0, "countersink": false },
-  "expect": { "model": { "body_count": 1 } }
+  "params": {"depth": 60.0, "height": 60.0, "width": 15.0, "thickness": 4.0, "brace_thickness": 7.0, "hole_diameter": 3.0, "countersink": false},
+  "expect": {"model": {"body_count": 1}}
 }
