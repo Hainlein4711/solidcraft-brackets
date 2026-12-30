@@ -31,6 +31,7 @@ The plugin requests no folder access, no command groups, and no network permissi
 | `brackets.z-offset` | Z-offset step bracket with optional corner stiffening ribs and 1–2 holes per flange. |
 | `brackets.din-rail` | 35 mm EN 60715 (TH35) DIN-rail snap-on mounting clip with a fixed hook, a spring latch and a release tab, for rail flanges 1.0 to 1.5 mm thick. |
 | `brackets.desk-clamp` | Printable C-clamp for a desk or shelf edge: M6/M8 clamping bolt through a captive hex-nut pocket in the bottom jaw, and a screw plate or round boss on the top jaw. |
+| `brackets.edit-last` | **Edit Last Part** — Reopens the dialog of the last created bracket or clamp pre-filled with its previous parameters. |
 
 ### DIN-rail clip
 

@@ -1,11 +1,13 @@
 {
   "id": "brackets",
   "name": "Brackets",
-  "version": "0.5.3",
+  "version": "0.6.0",
   "min_host_version": "0.68.0",
   "description": "Parametric mounting brackets and clamps: L-brackets, hinged angle brackets, corner braces, T/L plates, shelf brackets, U-saddles, single and double pipe clamps, Z-offsets, 35 mm DIN-rail clips, and desk clamps with a captive nut.",
   "capabilities": [
-    "commands@0.2"
+    "commands@0.2",
+    "storage@0.1",
+    "forms@0.1"
   ],
   "runtime": {
     "module": "brackets.wasm",
@@ -40,7 +42,8 @@
           "double-pipe-clamp",
           "z-offset",
           "din-rail",
-          "desk-clamp"
+          "desk-clamp",
+          "edit-last"
         ],
         "icon": "icons/brackets.svg"
       }
@@ -1348,8 +1351,21 @@
           "x-solidcraft-icon": "icons/hinge-bracket.svg",
           "x-solidcraft-sections": "collapsible"
         }
+      },
+      {
+        "name": "edit-last",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "title": "Edit Last Part",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-submit-label": "Reopen Last Dialog",
+          "x-solidcraft-icon": "icons/edit-last.svg",
+          "properties": {}
+        }
       }
-    ]
+    ],
+    "data_format": 1
   },
   "updates": {
     "github": "Hainlein4711/solidcraft-brackets"
