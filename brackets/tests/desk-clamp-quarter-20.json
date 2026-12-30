@@ -1,0 +1,17 @@
+{
+  "entry": "desk-clamp",
+  "description": "Create a desk clamp with a 1/4-20 UNC captive hex nut pocket.",
+  "params": {
+    "bolt": "1/4-20"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "bolt": "1/4-20"
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

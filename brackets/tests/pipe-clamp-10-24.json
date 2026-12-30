@@ -1,0 +1,18 @@
+{
+  "entry": "pipe-clamp",
+  "description": "Create a single pipe clamp with #10-24 UNC captive nut pockets.",
+  "params": {
+    "bolt": "#10-24",
+    "pipe_diameter": 25.4
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "bolt": "#10-24"
+      }
+    },
+    "model": {
+      "body_count": 2
+    }
+  }
+}

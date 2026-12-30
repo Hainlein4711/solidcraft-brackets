@@ -7,10 +7,12 @@ use crate::common::{
 const OVERRUN: f64 = 1.0;
 /// Least material left around the nut pocket, in X and in Z.
 const POCKET_MARGIN: f64 = 2.0;
-/// ISO metric hexagon nuts (across flats, height) and the medium clearance hole for the bolt.
-const NUTS: [(&str, Nut); 2] = [
+/// Hexagon nuts (across flats, height) and medium clearance hole for the bolt (metric & US).
+const NUTS: [(&str, Nut); 4] = [
     ("m6", Nut { across_flats: 10.0, height: 5.2, hole: 6.6 }),
     ("m8", Nut { across_flats: 13.0, height: 6.8, hole: 9.0 }),
+    ("1/4-20", Nut { across_flats: 11.11, height: 5.6, hole: 6.7 }),
+    ("5/16-18", Nut { across_flats: 12.70, height: 6.8, hole: 8.4 }),
 ];
 /// Stock bolt lengths (mm) the recommended length is rounded up to.
 const BOLT_LENGTHS: [f64; 25] = [
@@ -102,13 +104,13 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
     let jaw_depth = number(params, "jaw_depth", 40.0, (20.0, 120.0))?;
     let width = number(params, "width", 30.0, (15.0, 100.0))?;
     let thickness = number(params, "thickness", 6.0, (3.0, 15.0))?;
-    let bolt = choice(params, "bolt", "m8", &["m6", "m8"])?;
+    let bolt = choice(params, "bolt", "m8", &["m6", "m8", "1/4-20", "5/16-18"])?;
     let clearance = number(params, "clearance", 0.3, (0.0, 1.0))?;
     let mount = choice(params, "mount", "plate", &["none", "plate", "boss"])?;
     let mount_size = number(params, "mount_size", 30.0, (5.0, 80.0))?;
     let mount_hole = number(params, "mount_hole", 5.0, (2.0, 12.0))?;
     let countersink = boolean(params, "countersink", true)?;
-    let nut = nut(&bolt).ok_or_else(|| field("bolt", "must be one of: m6, m8"))?;
+    let nut = nut(&bolt).ok_or_else(|| field("bolt", "must be one of: m6, m8, 1/4-20, 5/16-18"))?;
     let size = bolt.to_uppercase();
 
     if min_thickness >= max_opening {

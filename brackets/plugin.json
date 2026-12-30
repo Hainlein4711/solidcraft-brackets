@@ -1,7 +1,7 @@
 {
   "id": "brackets",
   "name": "Brackets",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "min_host_version": "0.68.0",
   "description": "Parametric mounting brackets and clamps: L-brackets, hinged angle brackets, corner braces, T/L plates, shelf brackets, U-saddles, single and double pipe clamps, Z-offsets, 35 mm DIN-rail clips, and desk clamps with a captive nut.",
   "capabilities": [
@@ -765,6 +765,14 @@
                 {
                   "const": "m8",
                   "title": "M8"
+                },
+                {
+                  "const": "1/4-20",
+                  "title": "1/4-20 UNC"
+                },
+                {
+                  "const": "5/16-18",
+                  "title": "5/16-18 UNC"
                 }
               ],
               "x-solidcraft-section": "Clamping bolt"
@@ -928,6 +936,22 @@
                 {
                   "const": "m8",
                   "title": "M8"
+                },
+                {
+                  "const": "#6-32",
+                  "title": "#6-32 UNC"
+                },
+                {
+                  "const": "#8-32",
+                  "title": "#8-32 UNC"
+                },
+                {
+                  "const": "#10-24",
+                  "title": "#10-24 UNC"
+                },
+                {
+                  "const": "1/4-20",
+                  "title": "1/4-20 UNC"
                 }
               ],
               "x-solidcraft-section": "Clamping bolts"
@@ -1043,7 +1067,7 @@
                 },
                 {
                   "const": "crossed",
-                  "title": "Crossed at 90\u00b0"
+                  "title": "Crossed at 90°"
                 }
               ],
               "x-solidcraft-section": "Pipes",
@@ -1166,6 +1190,22 @@
                 {
                   "const": "m8",
                   "title": "M8"
+                },
+                {
+                  "const": "#6-32",
+                  "title": "#6-32 UNC"
+                },
+                {
+                  "const": "#8-32",
+                  "title": "#8-32 UNC"
+                },
+                {
+                  "const": "#10-24",
+                  "title": "#10-24 UNC"
+                },
+                {
+                  "const": "1/4-20",
+                  "title": "1/4-20 UNC"
                 }
               ],
               "x-solidcraft-section": "Clamping bolts"
@@ -1196,7 +1236,7 @@
             "leg_a": {
               "type": "number",
               "title": "Leg A length",
-              "description": "Length of the first leg, measured from the outer corner at 90\u00b0.",
+              "description": "Length of the first leg, measured from the outer corner at 90°.",
               "default": 50.0,
               "minimum": 20.0,
               "maximum": 200.0,
@@ -1207,7 +1247,7 @@
             "leg_b": {
               "type": "number",
               "title": "Leg B length",
-              "description": "Length of the second leg, measured from the outer corner at 90\u00b0.",
+              "description": "Length of the second leg, measured from the outer corner at 90°.",
               "default": 50.0,
               "minimum": 20.0,
               "maximum": 200.0,
@@ -1251,7 +1291,7 @@
             "angle": {
               "type": "number",
               "title": "Angle between the legs",
-              "description": "0\u00b0 is folded together, 180\u00b0 is flat. Only sets how the model is shown: the printed hinge turns freely until you tighten the bolt.",
+              "description": "0° is folded together, 180° is flat. Only sets how the model is shown: the printed hinge turns freely until you tighten the bolt.",
               "default": 90.0,
               "minimum": 0.0,
               "maximum": 180.0,
@@ -1286,6 +1326,22 @@
                 {
                   "const": "m8",
                   "title": "M8"
+                },
+                {
+                  "const": "#6-32",
+                  "title": "#6-32 UNC"
+                },
+                {
+                  "const": "#8-32",
+                  "title": "#8-32 UNC"
+                },
+                {
+                  "const": "#10-24",
+                  "title": "#10-24 UNC"
+                },
+                {
+                  "const": "1/4-20",
+                  "title": "1/4-20 UNC"
                 }
               ],
               "x-solidcraft-section": "Hinge bolt"

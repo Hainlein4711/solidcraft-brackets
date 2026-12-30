@@ -7,7 +7,9 @@ use crate::common::{Step, round};
 pub const OVERRUN: f64 = 1.0;
 /// Least material left around a nut pocket.
 pub const POCKET_MARGIN: f64 = 2.0;
-pub const BOLTS: [&str; 5] = ["m3", "m4", "m5", "m6", "m8"];
+pub const BOLTS: [&str; 9] = [
+    "m3", "m4", "m5", "m6", "m8", "#6-32", "#8-32", "#10-24", "1/4-20",
+];
 
 /// ISO metric hexagon nut (across flats, height), medium clearance hole and washer diameter.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -25,6 +27,10 @@ pub fn hardware(bolt: &str) -> Option<Hardware> {
         "m5" => (8.0, 4.7, 5.5, 10.0),
         "m6" => (10.0, 5.2, 6.6, 12.0),
         "m8" => (13.0, 6.8, 9.0, 16.0),
+        "#6-32" => (7.94, 2.8, 3.8, 9.5),
+        "#8-32" => (8.73, 3.2, 4.5, 11.1),
+        "#10-24" => (9.53, 3.3, 5.1, 12.7),
+        "1/4-20" => (11.11, 5.6, 6.7, 15.9),
         _ => return None,
     };
     Some(Hardware { across_flats, nut_height, hole, washer })

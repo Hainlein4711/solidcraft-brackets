@@ -305,7 +305,7 @@ mod tests {
         })
     }
 
-    const BOLT_SIZES: [f64; 5] = [3.0, 4.0, 5.0, 6.0, 8.0];
+    const BOLT_SIZES: [f64; 9] = [3.0, 4.0, 5.0, 6.0, 8.0, 3.51, 4.17, 4.83, 6.35];
 
     #[test]
     fn parallel_pipes_and_bolts_fit_every_size() {

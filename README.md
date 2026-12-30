@@ -21,16 +21,16 @@ The plugin requests no folder access, no command groups, and no network permissi
 | Tool | Description |
 |---|---|
 | `brackets.l-bracket` | Parametric L-bracket with `none`/`center`/`double` gussets, 1–3 holes per leg, optional adjustment slots, and countersinks. |
-| `brackets.hinge-bracket` | Hinged angle bracket: two screw-down legs that turn about an M3–M8 bolt from 0° to 180° and lock when it is tightened; optional adjustment slots. |
+| `brackets.hinge-bracket` | Hinged angle bracket: two screw-down legs that turn about an `M3`–`M8` or `#6-32`–`1/4-20` bolt from 0° to 180° and lock when it is tightened; optional adjustment slots. |
 | `brackets.corner-brace` | 3-axis inside corner brace with optional 45° stiffening rib and countersunk mounting holes. |
 | `brackets.t-plate` | Flat T-plate, L-plate, or straight mending plate with 1–3 holes per arm, optional slots, and countersinks. |
 | `brackets.shelf-bracket` | Heavy-duty shelf/wall support bracket with a diagonal brace, screws beside it, and countersinks or adjustment slots. |
 | `brackets.u-saddle` | Round pipe or rectangular beam U-saddle clamp with mounting flanges and bolt holes. |
-| `brackets.pipe-clamp` | Closing two-part pipe clamp: a cap bolts onto a base with captive M3–M8 nuts; screw flanges, one screw under the pipe, or no mount. |
+| `brackets.pipe-clamp` | Closing two-part pipe clamp: a cap bolts onto a base with captive `M3`–`M8` or `#6-32`–`1/4-20` nuts; screw flanges, one screw under the pipe, or no mount. |
 | `brackets.double-pipe-clamp` | Joins two pipes of any two sizes from 6 to 100 mm, side by side with three bolts or crossed at 90° with four. |
 | `brackets.z-offset` | Z-offset step bracket with optional corner stiffening ribs and 1–2 holes per flange. |
 | `brackets.din-rail` | 35 mm EN 60715 (TH35) DIN-rail snap-on mounting clip with a fixed hook, a spring latch and a release tab, for rail flanges 1.0 to 1.5 mm thick. |
-| `brackets.desk-clamp` | Printable C-clamp for a desk or shelf edge: M6/M8 clamping bolt through a captive hex-nut pocket in the bottom jaw, and a screw plate or round boss on the top jaw. |
+| `brackets.desk-clamp` | Printable C-clamp for a desk or shelf edge: `M6`, `M8`, `1/4-20`, or `5/16-18` clamping bolt through a captive hex-nut pocket in the bottom jaw, and a screw plate or round boss on the top jaw. |
 | `brackets.edit-last` | **Edit Last Part** — Reopens the dialog of the last created bracket or clamp pre-filled with its previous parameters. |
 
 ### DIN-rail clip
